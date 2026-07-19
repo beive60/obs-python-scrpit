@@ -1,0 +1,47 @@
+# pyproject.toml
+[project]
+name = "obs-py-env"
+version = "0.1.0"
+description = "OBS Studio Python script scaffolding with local testing and environment linking support."
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.11, <3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "obs-scripting-env>=0.1.0",
+    "pre-commit>=3.8",
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+ignore = ["src/stubs/obs_studio/obspython.pyi"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+extraPaths = ["src/stubs/obs_studio"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = ["src/stubs/obs_studio/obspython.pyi"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ARG", "RUF", "ANN"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["ANN", "ARG"]
+"src/stubs/obs_studio/obspython.pyi" = ["E501"]  # E501 = line too long
+
+[tool.uv.sources]
+obs-scripting-env = { path = "backend/obs-scripting-env", editable = true }
