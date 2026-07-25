@@ -59,27 +59,6 @@ def _load_obspython_module() -> ModuleType | MagicMock:
 _OBS_MODULE = _load_obspython_module()
 
 
-# # Explicit function definitions for type checking
-# def obs_properties_create() -> obs_properties_t:
-#     """Create a new properties object."""
-#     return _OBS_MODULE.obs_properties_create()
-
-
-# def obs_properties_add_text(
-#     properties: obs_properties_t,
-#     name: str,
-#     description: str,
-#     text_type: int = OBS_TEXT_DEFAULT,
-# ) -> obs_property_t:
-#     """Add a text property to the properties object."""
-#     return _OBS_MODULE.obs_properties_add_text(properties, name, description, text_type)
-
-
-# def obs_data_get_string(data: obs_data_t, name: str) -> str:
-#     """Get a string value from obs_data."""
-#     return _OBS_MODULE.obs_data_get_string(data, name)
-
-
 def __getattr__(name: str) -> object:
     """Proxy all attribute access to the loaded obspython module object."""
 
