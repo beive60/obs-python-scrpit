@@ -44,4 +44,4 @@ select = ["E", "F", "I", "UP", "B", "SIM", "ARG", "RUF", "ANN"]
 "src/stubs/obs_studio/obspython.pyi" = ["E501"]  # E501 = line too long
 
 [tool.uv.sources]
-obs-scripting-env = { git = "https://github.com/USERNAME/obs-scripting-env.git", branch = "main" }
+obs-scripting-env = { path = "backend/obs-scripting-env", editable = true }
