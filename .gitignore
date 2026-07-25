@@ -2,7 +2,6 @@
 .venv/
 venv/
 env/
-backend/obs-scripting-env/
 
 # Python cache and compiled files
 __pycache__/

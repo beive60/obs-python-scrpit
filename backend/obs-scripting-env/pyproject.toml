@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obs-scripting-env"
+version = "0.1.0"
+description = "Backend CLI toolkit for OBS Studio Python template repositories."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+obs-py-env = "obs_scripting_env.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
