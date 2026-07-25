@@ -329,11 +329,24 @@ def obs_properties_add_text(props: obs_properties_t, name: str, desc: str, type:
 
 ### Step 1: Doxyfile Configuration
 
-Specify the path to the OBS Studio source code in the `INPUT` of your Doxyfile:
+Specify the paths to the OBS Studio source code in the `INPUT` of your Doxyfile. **Important**: Include both `libobs` (core API) and `frontend/api` (frontend API) directories:
 
 ```Doxyfile
-INPUT = /path/to/obs-studio/libobs
+INPUT = /path/to/obs-studio/libobs \
+        /path/to/obs-studio/frontend/api
+
+RECURSIVE = YES
+
+PREDEFINED = ENABLE_FRONTEND
 ```
+
+**Key Configuration Points:**
+
+- **INPUT**: Must include both directories to capture all available Python APIs
+  - `libobs`: Core OBS API (sources, scenes, outputs, filters, etc.)
+  - `frontend/api`: Frontend API (streaming controls, scene switching, event hooks, etc.)
+- **RECURSIVE**: Set to `YES` to recursively scan subdirectories
+- **PREDEFINED**: Define `ENABLE_FRONTEND` to enable conditional compilation of frontend APIs in headers
 
 ### Step 2: XML Generation
 
@@ -376,8 +389,11 @@ git clone <https://github.com/obsproject/obs-studio.git>
 # Run in the obs-python-script directory
 cd obs-python-script
 
-# Edit Doxyfile (set INPUT)
-doxygen -g Doxyfile
+# Edit Doxyfile (set INPUT to include both libobs and frontend/api)
+# INPUT = C:/path/to/obs-studio/libobs \
+#         C:/path/to/obs-studio/frontend/api
+# RECURSIVE = YES
+# PREDEFINED = ENABLE_FRONTEND
 
 # Generate XML
 doxygen Doxyfile
@@ -413,6 +429,57 @@ obs_remove_main_render_callback, obs_enum_sources, obs_properties_add_button,
 observable_handler_connect, obs_hotkey_register_frontend, ...
 ```
 
+## Troubleshooting
+
+### Frontend API Functions Missing in Generated Stubs
+
+**Problem**: Functions like `obs_frontend_add_event_callback`, `obs_frontend_get_current_scene`, and related frontend APIs are not appearing in the generated stub file.
+
+**Cause**: The Doxyfile `INPUT` configuration only includes `libobs` directory, which does not contain frontend API headers. Frontend APIs are located in a separate `frontend/api` directory.
+
+**Solution**:
+
+1. Update your Doxyfile to include both directories:
+
+   ```doxyfile
+   INPUT = /path/to/obs-studio/libobs \
+           /path/to/obs-studio/frontend/api
+   ```
+
+2. Enable conditional compilation for frontend APIs:
+
+   ```doxyfile
+   PREDEFINED = ENABLE_FRONTEND
+   ```
+
+3. Enable recursive scanning:
+
+   ```doxyfile
+   RECURSIVE = YES
+   ```
+
+4. Regenerate XML and stubs:
+
+   ```bash
+   doxygen Doxyfile
+   uv run scripts/generate_stubs.py doxygen_output/xml --swig-file /path/to/obspython.i
+   ```
+
+**Verification**: After regeneration, search for `obs_frontend` in the generated stub file:
+
+```bash
+grep -n "obs_frontend" src/stubs/obs_studio/obspython.pyi
+```
+
+### SWIG File Not Found Error
+
+**Problem**: Script exits with "Error: SWIG file not found. Provide --swig-file or --swig-search-paths"
+
+**Solution**: Specify the path to the SWIG interface file using one of:
+
+- `--swig-file /path/to/obs-studio/shared/obs-scripting/obspython/obspython.i`
+- `--swig-search-paths /path/to/obs-studio/shared/obs-scripting/obspython`
+
 ## Future Extension Possibilities
 
 - Managing type mappings via JSON/YAML configuration files.
@@ -431,12 +498,14 @@ Results of running this script on the official OBS Studio source code:
 ### Generation Statistics
 
 - **Generated File**: `src/stubs/obs_studio/obspython.pyi`
-- **File Size**: Approx. 230 KB
-- **File Lines**: Approx. 6,100 lines
-- **Number of Function Definitions**: 2,010
+- **File Size**: Approx. 230 KB (libobs only) / 250+ KB (with frontend API)
+- **File Lines**: Approx. 6,100 lines (libobs only) / 6,500+ lines (with frontend API)
+- **Number of Function Definitions**: 2,010 (libobs only) / 2,100+ (with frontend API)
 - **Number of Enum Definitions**: 55 (approx. 340 constants)
 - **Number of NewType Definitions**: 34 (OBS pointer types)
 - **Automatically Excluded from SWIG**: 30 (`%ignore` directives)
+
+**Note**: Statistics above show approximate values. The "with frontend API" numbers include frontend event handling, streaming controls, scene management, and hotkey registration functions when `ENABLE_FRONTEND` is defined in Doxyfile.
 
 ### Type Checking Quality
 

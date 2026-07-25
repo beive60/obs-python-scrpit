@@ -38,6 +38,184 @@ obs_weak_service_t = NewType("obs_weak_service_t", object)
 obs_weak_source_t = NewType("obs_weak_source_t", object)
 
 # Enum constants
+AUDIO_FORMAT_UNKNOWN: int = 0
+AUDIO_FORMAT_U8BIT: int = 1
+AUDIO_FORMAT_16BIT: int = 2
+AUDIO_FORMAT_32BIT: int = 3
+AUDIO_FORMAT_FLOAT: int = 4
+AUDIO_FORMAT_U8BIT_PLANAR: int = 5
+AUDIO_FORMAT_16BIT_PLANAR: int = 6
+AUDIO_FORMAT_32BIT_PLANAR: int = 7
+AUDIO_FORMAT_FLOAT_PLANAR: int = 8
+SPEAKERS_UNKNOWN: int = 0
+SPEAKERS_MONO: int = 1
+SPEAKERS_STEREO: int = 2
+SPEAKERS_2POINT1: int = 3
+SPEAKERS_4POINT0: int = 4
+SPEAKERS_4POINT1: int = 5
+SPEAKERS_5POINT1: int = 6
+SPEAKERS_7POINT1: int = 8
+LOG_ERROR: int = 100
+LOG_WARNING: int = 200
+LOG_INFO: int = 300
+LOG_DEBUG: int = 400
+CALL_PARAM_TYPE_VOID: int = 0
+CALL_PARAM_TYPE_INT: int = 1
+CALL_PARAM_TYPE_FLOAT: int = 2
+CALL_PARAM_TYPE_BOOL: int = 3
+CALL_PARAM_TYPE_PTR: int = 4
+CALL_PARAM_TYPE_STRING: int = 5
+CFTOKEN_NONE: int = 0
+CFTOKEN_NAME: int = 1
+CFTOKEN_NUM: int = 2
+CFTOKEN_SPACETAB: int = 3
+CFTOKEN_NEWLINE: int = 4
+CFTOKEN_STRING: int = 5
+CFTOKEN_OTHER: int = 6
+CONFIG_OPEN_EXISTING: int = 0
+CONFIG_OPEN_ALWAYS: int = 1
+EP_VAR_NONE: int = 0
+EP_VAR_IN: int = EP_VAR_NONE
+EP_VAR_INOUT: int = 2
+EP_VAR_OUT: int = 3
+EP_VAR_UNIFORM: int = 4
+EFFECT_PARAM: int = 0
+EFFECT_TECHNIQUE: int = 1
+EFFECT_SAMPLER: int = 2
+EFFECT_PASS: int = 3
+EFFECT_ANNOTATION: int = 4
+GS_POINTS: int = 0
+GS_LINES: int = 1
+GS_LINESTRIP: int = 2
+GS_TRIS: int = 3
+GS_TRISTRIP: int = 4
+GS_UNKNOWN: int = 0
+GS_A8: int = 1
+GS_R8: int = 2
+GS_RGBA: int = 3
+GS_BGRX: int = 4
+GS_BGRA: int = 5
+GS_R10G10B10A2: int = 6
+GS_RGBA16: int = 7
+GS_R16: int = 8
+GS_RGBA16F: int = 9
+GS_RGBA32F: int = 10
+GS_RG16F: int = 11
+GS_RG32F: int = 12
+GS_R16F: int = 13
+GS_R32F: int = 14
+GS_DXT1: int = 15
+GS_DXT3: int = 16
+GS_DXT5: int = 17
+GS_R8G8: int = 18
+GS_RGBA_UNORM: int = 19
+GS_BGRX_UNORM: int = 20
+GS_BGRA_UNORM: int = 21
+GS_RG16: int = 22
+GS_CS_SRGB: int = 0
+GS_CS_SRGB_16F: int = 1
+GS_CS_709_EXTENDED: int = 2
+GS_CS_709_SCRGB: int = 3
+GS_ZS_NONE: int = 0
+GS_Z16: int = 1
+GS_Z24_S8: int = 2
+GS_Z32F: int = 3
+GS_Z32F_S8X24: int = 4
+GS_UNSIGNED_SHORT: int = 0
+GS_UNSIGNED_LONG: int = 1
+GS_BACK: int = 0
+GS_FRONT: int = 1
+GS_NEITHER: int = 2
+GS_BLEND_ZERO: int = 0
+GS_BLEND_ONE: int = 1
+GS_BLEND_SRCCOLOR: int = 2
+GS_BLEND_INVSRCCOLOR: int = 3
+GS_BLEND_SRCALPHA: int = 4
+GS_BLEND_INVSRCALPHA: int = 5
+GS_BLEND_DSTCOLOR: int = 6
+GS_BLEND_INVDSTCOLOR: int = 7
+GS_BLEND_DSTALPHA: int = 8
+GS_BLEND_INVDSTALPHA: int = 9
+GS_BLEND_SRCALPHASAT: int = 10
+GS_BLEND_OP_ADD: int = 0
+GS_BLEND_OP_SUBTRACT: int = 1
+GS_BLEND_OP_REVERSE_SUBTRACT: int = 2
+GS_BLEND_OP_MIN: int = 3
+GS_BLEND_OP_MAX: int = 4
+GS_NEVER: int = 0
+GS_LESS: int = 1
+GS_LEQUAL: int = 2
+GS_EQUAL: int = 3
+GS_GEQUAL: int = 4
+GS_GREATER: int = 5
+GS_NOTEQUAL: int = 6
+GS_ALWAYS: int = 7
+GS_STENCIL_FRONT: int = 1
+GS_STENCIL_BACK: int = 1
+GS_STENCIL_BOTH: int = 2
+GS_KEEP: int = 0
+GS_ZERO: int = 1
+GS_REPLACE: int = 2
+GS_INCR: int = 3
+GS_DECR: int = 4
+GS_INVERT: int = 5
+GS_POSITIVE_X: int = 0
+GS_NEGATIVE_X: int = 1
+GS_POSITIVE_Y: int = 2
+GS_NEGATIVE_Y: int = 3
+GS_POSITIVE_Z: int = 4
+GS_NEGATIVE_Z: int = 5
+GS_FILTER_POINT: int = 0
+GS_FILTER_LINEAR: int = 1
+GS_FILTER_ANISOTROPIC: int = 2
+GS_FILTER_MIN_MAG_POINT_MIP_LINEAR: int = 3
+GS_FILTER_MIN_POINT_MAG_LINEAR_MIP_POINT: int = 4
+GS_FILTER_MIN_POINT_MAG_MIP_LINEAR: int = 5
+GS_FILTER_MIN_LINEAR_MAG_MIP_POINT: int = 6
+GS_FILTER_MIN_LINEAR_MAG_POINT_MIP_LINEAR: int = 7
+GS_FILTER_MIN_MAG_LINEAR_MIP_POINT: int = 8
+GS_ADDRESS_CLAMP: int = 0
+GS_ADDRESS_WRAP: int = 1
+GS_ADDRESS_MIRROR: int = 2
+GS_ADDRESS_BORDER: int = 3
+GS_ADDRESS_MIRRORONCE: int = 4
+GS_TEXTURE_2D: int = 0
+GS_TEXTURE_3D: int = 1
+GS_TEXTURE_CUBE: int = 2
+GS_SHADER_PARAM_UNKNOWN: int = 0
+GS_SHADER_PARAM_BOOL: int = 1
+GS_SHADER_PARAM_FLOAT: int = 2
+GS_SHADER_PARAM_INT: int = 3
+GS_SHADER_PARAM_STRING: int = 4
+GS_SHADER_PARAM_VEC2: int = 5
+GS_SHADER_PARAM_VEC3: int = 6
+GS_SHADER_PARAM_VEC4: int = 7
+GS_SHADER_PARAM_INT2: int = 8
+GS_SHADER_PARAM_INT3: int = 9
+GS_SHADER_PARAM_INT4: int = 10
+GS_SHADER_PARAM_MATRIX4X4: int = 11
+GS_SHADER_PARAM_TEXTURE: int = 12
+GS_SHADER_VERTEX: int = 0
+GS_SHADER_PIXEL: int = 1
+GS_IMAGE_ALPHA_STRAIGHT: int = 0
+GS_IMAGE_ALPHA_PREMULTIPLY_SRGB: int = 1
+GS_IMAGE_ALPHA_PREMULTIPLY: int = 2
+BASETOKEN_NONE: int = 0
+BASETOKEN_ALPHA: int = 1
+BASETOKEN_DIGIT: int = 2
+BASETOKEN_WHITESPACE: int = 3
+BASETOKEN_OTHER: int = 4
+PARSE_WHITESPACE: int = 0
+IGNORE_WHITESPACE: int = 1
+GIF_WORKING: int = 1
+GIF_OK: int = 0
+GIF_INSUFFICIENT_FRAME_DATA: int = -1
+GIF_FRAME_DATA_ERROR: int = -2
+GIF_INSUFFICIENT_DATA: int = -3
+GIF_DATA_ERROR: int = -4
+GIF_INSUFFICIENT_MEMORY: int = -5
+GIF_FRAME_NO_DISPLAY: int = -6
+GIF_END_OF_FRAME: int = -7
 # obs_fader_type: Fader types.
 OBS_FADER_CUBIC: int = 0
 OBS_FADER_IEC: int = 1
@@ -82,6 +260,49 @@ OBS_DATA_NUM_INT: int = 1
 OBS_DATA_NUM_DOUBLE: int = 2
 OBS_ENCODER_AUDIO: int = 0
 OBS_ENCODER_VIDEO: int = 1
+OBS_FRONTEND_EVENT_STREAMING_STARTING: int = 0
+OBS_FRONTEND_EVENT_STREAMING_STARTED: int = 1
+OBS_FRONTEND_EVENT_STREAMING_STOPPING: int = 2
+OBS_FRONTEND_EVENT_STREAMING_STOPPED: int = 3
+OBS_FRONTEND_EVENT_RECORDING_STARTING: int = 4
+OBS_FRONTEND_EVENT_RECORDING_STARTED: int = 5
+OBS_FRONTEND_EVENT_RECORDING_STOPPING: int = 6
+OBS_FRONTEND_EVENT_RECORDING_STOPPED: int = 7
+OBS_FRONTEND_EVENT_SCENE_CHANGED: int = 8
+OBS_FRONTEND_EVENT_SCENE_LIST_CHANGED: int = 9
+OBS_FRONTEND_EVENT_TRANSITION_CHANGED: int = 10
+OBS_FRONTEND_EVENT_TRANSITION_STOPPED: int = 11
+OBS_FRONTEND_EVENT_TRANSITION_LIST_CHANGED: int = 12
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGED: int = 13
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_LIST_CHANGED: int = 14
+OBS_FRONTEND_EVENT_PROFILE_CHANGED: int = 15
+OBS_FRONTEND_EVENT_PROFILE_LIST_CHANGED: int = 16
+OBS_FRONTEND_EVENT_EXIT: int = 17
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTING: int = 18
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTED: int = 19
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPING: int = 20
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPED: int = 21
+OBS_FRONTEND_EVENT_STUDIO_MODE_ENABLED: int = 22
+OBS_FRONTEND_EVENT_STUDIO_MODE_DISABLED: int = 23
+OBS_FRONTEND_EVENT_PREVIEW_SCENE_CHANGED: int = 24
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_CLEANUP: int = 25
+OBS_FRONTEND_EVENT_FINISHED_LOADING: int = 26
+OBS_FRONTEND_EVENT_RECORDING_PAUSED: int = 27
+OBS_FRONTEND_EVENT_RECORDING_UNPAUSED: int = 28
+OBS_FRONTEND_EVENT_TRANSITION_DURATION_CHANGED: int = 29
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_SAVED: int = 30
+OBS_FRONTEND_EVENT_VIRTUALCAM_STARTED: int = 31
+OBS_FRONTEND_EVENT_VIRTUALCAM_STOPPED: int = 32
+OBS_FRONTEND_EVENT_TBAR_VALUE_CHANGED: int = 33
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGING: int = 34
+OBS_FRONTEND_EVENT_PROFILE_CHANGING: int = 35
+OBS_FRONTEND_EVENT_SCRIPTING_SHUTDOWN: int = 36
+OBS_FRONTEND_EVENT_PROFILE_RENAMED: int = 37
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_RENAMED: int = 38
+OBS_FRONTEND_EVENT_THEME_CHANGED: int = 39
+OBS_FRONTEND_EVENT_SCREENSHOT_TAKEN: int = 40
+OBS_FRONTEND_EVENT_CANVAS_ADDED: int = 41
+OBS_FRONTEND_EVENT_CANVAS_REMOVED: int = 42
 OBS_HEVC_NAL_TRAIL_N: int = 0
 OBS_HEVC_NAL_TRAIL_R: int = 1
 OBS_HEVC_NAL_TSA_N: int = 2
@@ -363,12 +584,1060 @@ EPHEMERAL: int = 1 << 4
 PROGRAM: int = ACTIVATE | MIX_AUDIO | SCENE_REF
 PREVIEW: int = EPHEMERAL
 DEVICE: int = ACTIVATE | EPHEMERAL
+FREEDESKTOP_SS: int = 0
+FREEDESKTOP_PM: int = 1
+MATE_SM: int = 2
+GNOME_SM: int = 3
+SERIALIZE_SEEK_START: int = 0
+SERIALIZE_SEEK_CURRENT: int = 1
+SERIALIZE_SEEK_END: int = 2
+SHADER_VAR_NONE: int = 0
+SHADER_VAR_IN: int = SHADER_VAR_NONE
+SHADER_VAR_INOUT: int = 2
+SHADER_VAR_OUT: int = 3
+SHADER_VAR_UNIFORM: int = 4
+SHADER_VAR_CONST: int = 5
+OS_EVENT_TYPE_AUTO: int = 0
+OS_EVENT_TYPE_MANUAL: int = 1
+VIDEO_FORMAT_NONE: int = 0
+VIDEO_FORMAT_I420: int = 1
+VIDEO_FORMAT_NV12: int = 2
+VIDEO_FORMAT_YVYU: int = 3
+VIDEO_FORMAT_YUY2: int = 4
+VIDEO_FORMAT_UYVY: int = 5
+VIDEO_FORMAT_RGBA: int = 6
+VIDEO_FORMAT_BGRA: int = 7
+VIDEO_FORMAT_BGRX: int = 8
+VIDEO_FORMAT_Y800: int = 9
+VIDEO_FORMAT_I444: int = 10
+VIDEO_FORMAT_BGR3: int = 11
+VIDEO_FORMAT_I422: int = 12
+VIDEO_FORMAT_I40A: int = 13
+VIDEO_FORMAT_I42A: int = 14
+VIDEO_FORMAT_YUVA: int = 15
+VIDEO_FORMAT_AYUV: int = 16
+VIDEO_FORMAT_I010: int = 17
+VIDEO_FORMAT_P010: int = 18
+VIDEO_FORMAT_I210: int = 19
+VIDEO_FORMAT_I412: int = 20
+VIDEO_FORMAT_YA2L: int = 21
+VIDEO_FORMAT_P216: int = 22
+VIDEO_FORMAT_P416: int = 23
+VIDEO_FORMAT_V210: int = 24
+VIDEO_FORMAT_R10L: int = 25
+VIDEO_TRC_DEFAULT: int = 0
+VIDEO_TRC_SRGB: int = 1
+VIDEO_TRC_PQ: int = 2
+VIDEO_TRC_HLG: int = 3
+VIDEO_CS_DEFAULT: int = 0
+VIDEO_CS_601: int = 1
+VIDEO_CS_709: int = 2
+VIDEO_CS_SRGB: int = 3
+VIDEO_CS_2100_PQ: int = 4
+VIDEO_CS_2100_HLG: int = 5
+VIDEO_RANGE_DEFAULT: int = 0
+VIDEO_RANGE_PARTIAL: int = 1
+VIDEO_RANGE_FULL: int = 2
+VIDEO_SCALE_DEFAULT: int = 0
+VIDEO_SCALE_POINT: int = 1
+VIDEO_SCALE_FAST_BILINEAR: int = 2
+VIDEO_SCALE_BILINEAR: int = 3
+VIDEO_SCALE_BICUBIC: int = 4
+WINDOW_PRIORITY_CLASS: int = 0
+WINDOW_PRIORITY_TITLE: int = 1
+WINDOW_PRIORITY_EXE: int = 2
+INCLUDE_MINIMIZED: int = 0
+EXCLUDE_MINIMIZED: int = 1
 
-def OBSPtr() -> None:
+def array_output_write(param: Any, data: Any, size: int) -> int:  # noqa: ANN401
     """No description available."""
     ...
 
-def Replace(valIn: Any) -> Any:  # noqa: ANN401
+def array_output_get_pos(param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def array_output_seek(param: Any, offset: int, seek_type: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def array_output_serializer_init(s: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def array_output_serializer_free(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def array_output_serializer_reset(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_get_profiler_name_store() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_input_free(input: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def resample_audio_output(input: Any, data: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def do_audio_output(audio: Any, mix_idx: int, timestamp: int, frames: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def clamp_audio_output(audio: Any, bytes: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def input_and_output(audio: Any, audio_time: int, prev_time: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_thread(param: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_get_input_idx(audio: Any, mix_idx: int, callback: Any, param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_input_init(input: Any, audio: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_connect(audio: Any, mi: int, conversion: Any, callback: Any, param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_disconnect(audio: Any, mix_idx: int, callback: Any, param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def valid_audio_params(info: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_open(audio: Any, info: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_close(audio: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_get_info(audio: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_active(audio: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_get_block_size(audio: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_get_planes(audio: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_get_channels(audio: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_output_get_sample_rate(audio: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_audio_channels(speakers: int) -> int:
+    """No description available."""
+    ...
+
+def get_audio_bytes_per_channel(format: int) -> int:
+    """No description available."""
+    ...
+
+def is_audio_planar(format: int) -> bool:
+    """No description available."""
+    ...
+
+def get_audio_planes(format: int, speakers: int) -> int:
+    """No description available."""
+    ...
+
+def get_audio_size(format: int, speakers: int, frames: int) -> int:
+    """No description available."""
+    ...
+
+def get_total_audio_size(format: int, speakers: int, frames: int) -> int:
+    """No description available."""
+    ...
+
+def audio_frames_to_ns(sample_rate: int, frames: int) -> int:
+    """No description available."""
+    ...
+
+def ns_to_audio_frames(sample_rate: int, frames: int) -> int:
+    """No description available."""
+    ...
+
+def mul_to_db(mul: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def db_to_mul(db: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def convert_audio_format(format: int) -> int:
+    """No description available."""
+    ...
+
+def audio_resampler_create(dst: Any, src: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_resampler_destroy(rs: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_resampler_resample(rs: Any, output: Any, out_frames: Any, ts_offset: Any, input: Any, in_frames: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def axisang_from_quat(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def axisang_zero(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def axisang_copy(dst: Any, aa: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def axisang_set(dst: Any, x: float, y: float, z: float, w: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def def_log_handler(log_level: int, format: str, args: Any, param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def def_crash_handler(format: str, args: Any, param: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def base_get_log_handler(handler: Any, param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def base_set_log_handler(handler: Any, param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bitstream_reader_init(r: Any, data: Any, len: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bitstream_reader_read_bit(r: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bitstream_reader_read_bits(r: Any, bits: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bitstream_reader_r8(r: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bitstream_reader_r16(r: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def a_malloc(size: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def a_realloc(ptr: Any, size: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def a_free(ptr: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bmalloc(size: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def brealloc(ptr: Any, size: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bfree(ptr: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bnum_allocs() -> int:
+    """No description available."""
+    ...
+
+def base_get_alignment() -> int:
+    """No description available."""
+    ...
+
+def bmemdup(ptr: Any, size: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bzalloc(size: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bstrdup_n(str: str, n: int) -> str:
+    """No description available."""
+    ...
+
+def bwstrdup_n(str: Any, n: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bstrdup(str: str) -> str:
+    """No description available."""
+    ...
+
+def bwstrdup(str: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_move(dst: Any, b: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_scale(dst: Any, b: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_merge(dst: Any, b1: Any, b2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_merge_point(dst: Any, b: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_get_point(dst: Any, b: Any, i: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_get_center(dst: Any, b: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_transform(dst: Any, b: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_transform3x4(dst: Any, b: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_intersection_ray(b: Any, orig: Any, dir: Any, t: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_intersection_line(b: Any, p1: Any, p2: Any, t: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_plane_test(b: Any, p: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_under_plane(b: Any, p: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_intersects(b: Any, test: Any, epsilon: float) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_intersects_obb(b: Any, test: Any, m: Any, epsilon: float) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_intersects_obb3x4(b: Any, test: Any, m: Any, epsilon: float) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3or_offset_len(b: Any, v: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_min_dist(b: Any, p: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_zero(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_copy(dst: Any, b: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_inside(b: Any, test: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_vec3_inside(b: Any, v: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_intersects_ray(b: Any, orig: Any, dir: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bounds_intersects_line(b: Any, p1: Any, p2: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def io_thread(opaque: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_output_seek(opaque: Any, offset: int, seek_type: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def max(a: int, b: int) -> int:
+    """No description available."""
+    ...
+
+def min(a: int, b: int) -> int:
+    """No description available."""
+    ...
+
+def file_output_write(opaque: Any, buf: Any, buf_size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_output_get_pos(opaque: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def buffered_file_serializer_init_defaults(s: Any, path: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def buffered_file_serializer_init(s: Any, path: str, max_bufsize: int, chunk_size: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def buffered_file_serializer_free(s: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cd_serialize_size(pos: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cd_serialize_string(pos: Any) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cd_getparam(data: Any, name: str, pos: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cd_copy_string(pos: Any, str: str, len: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cd_copy_data(pos: Any, in_: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cd_set_first_param(data: Any, name: str, in_: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cd_ensure_capacity(data: Any, pos: Any, new_size: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_get_data(data: Any, name: str, out: Any, size: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_set_data(data: Any, name: str, in_: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_get_string(data: Any, name: str, str: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_init(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_clear(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_init_fixed(data: Any, stack: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_free(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_destroy(cd: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_get_int(data: Any, name: str, val: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_get_float(data: Any, name: str, val: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_get_bool(data: Any, name: str, val: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_get_ptr(data: Any, name: str, p_ptr: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_int(data: Any, name: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_float(data: Any, name: str) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_bool(data: Any, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_ptr(data: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_string(data: Any, name: str) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_set_int(data: Any, name: str, val: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_set_float(data: Any, name: str, val: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_set_bool(data: Any, name: str, val: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_set_ptr(data: Any, name: str, ptr: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calldata_set_string(data: Any, name: str, str: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_convert_from_escape_literal(p_dst: Any, p_src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_literal_to_str(literal: str, count: int) -> str:
+    """No description available."""
+    ...
+
+def cf_is_token_break(start_token: Any, token: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_is_splice(array: str) -> bool:
+    """No description available."""
+    ...
+
+def cf_pass_any_splices(parray: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_is_comment(array: str) -> bool:
+    """No description available."""
+    ...
+
+def cf_lexer_process_comment(lex: Any, out_token: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_lexer_write_strref(lex: Any, ref: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_lexer_is_include(lex: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_lexer_getstrtoken(lex: Any, out_token: Any, delimiter: str, allow_escaped_delimiters: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_lexer_process_string(lex: Any, out_token: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_get_token_type(token: Any, start_token: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_lexer_nexttoken(lex: Any, out_token: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_lexer_init(lex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_lexer_free(lex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_lexer_lex(lex: Any, str: str, file: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def macro_param_init(param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def macro_param_free(param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def macro_params_init(params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def macro_params_free(params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_macro_param(params: Any, name: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocessor(pp: Any, if_block: bool, p_cur_token: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_tokens(pp: Any, if_block: bool, p_cur_token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def go_to_newline(p_cur_token: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def next_token(p_cur_token: Any, preprocessor: bool) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_gettokenoffset(pp: Any, token: Any, row: Any, col: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_addew(pp: Any, token: Any, message: str, error_level: int, val1: str, val2: str, val3: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_adderror(pp: Any, token: Any, error: str, val1: str, val2: str, val3: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_addwarning(pp: Any, token: Any, warning: str, val1: str, val2: str, val3: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_adderror_expecting(pp: Any, token: Any, expecting: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_adderror_expected_newline(pp: Any, token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_adderror_unexpected_endif_eof(pp: Any, token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_adderror_unexpected_eof(pp: Any, token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def insert_path(pp: Any, str_file: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_include_file(pp: Any, file_token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_sys_include(ref: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_loc_include(ref: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_include(pp: Any, p_cur_token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_macro_params(pp: Any, def_: Any, p_cur_token: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_get_def_idx(pp: Any, def_name: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_get_def(pp: Any, def_name: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_get_def_value(pp: Any, def_name: Any, value: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def append_space(pp: Any, tokens: Any, base: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def append_end_token(tokens: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_define(pp: Any, p_cur_token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_remove_def_strref(pp: Any, ref: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_undef(pp: Any, p_cur_token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_subblock(pp: Any, ignore: bool, p_cur_token: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_if(pp: Any, p_cur_token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_ifdef(pp: Any, ifnot: bool, p_cur_token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_addtoken(pp: Any, dst: Any, p_cur_token: Any, base: Any, params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_save_macro_param(pp: Any, p_cur_token: Any, param: Any, base: Any, cur_params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def param_is_whitespace(param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_save_macro_params(pp: Any, p_cur_token: Any, def_: Any, base: Any, cur_params: Any, dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_unwrap_param(pp: Any, dst: Any, p_cur_token: Any, base: Any, param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess_unwrap_define(pp: Any, dst: Any, p_cur_token: Any, base: Any, def_: Any, cur_params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocessor_init(pp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocessor_free(pp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocess(pp: Any, lex: Any, ed: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocessor_add_def(pp: Any, def_: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocessor_remove_def(pp: Any, def_name: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def DARRAY(arg1: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_token_clear(t: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_token_copy(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_token_add(dst: Any, add: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_lexer_get_tokens(lex: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_def_init(cfd: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_def_addparam(cfd: Any, param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_def_addtoken(cfd: Any, token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_def_getparam(cfd: Any, idx: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_def_free(cfd: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocessor_add_sys_include_dir(pp: Any, include_dir: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_preprocessor_get_tokens(pp: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_pass_pair(p: Any, in_: str, out: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_parser_init(parser: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_parser_free(parser: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_parser_parse(parser: Any, str: str, file: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_adderror_syntax_error(p: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_next_token(p: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_next_valid_token(p: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_go_to_token(p: Any, str1: str, str2: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_go_to_valid_token(p: Any, str1: str, str2: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_go_to_token_type(p: Any, type: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_token_should_be(p: Any, str: str, goto1: str, goto2: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_next_token_should_be(p: Any, str: str, goto1: str, goto2: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_peek_token(p: Any, peek: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_peek_valid_token(p: Any, peek: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_token_is(p: Any, val: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_token_is_type(p: Any, type: int, type_expected: str, goto_token: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_copy_token(p: Any, dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_get_name(p: Any, dst: Any, name: str, goto_token: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_next_name(p: Any, dst: Any, name: str, goto_token: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_next_token_copy(p: Any, dst: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_get_name_ref(p: Any, dst: Any, name: str, goto_token: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cf_next_name_ref(p: Any, dst: Any, name: str, goto_token: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cfstr_copy_cstr(cfstr: Any, cfstr_enc: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cfstr_copy_dstr(cfstr: Any, cfstr_enc: Any, str: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def BPtr(arg1: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def Get() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def Clear() -> None:
+    """No description available."""
+    ...
+
+def CoTaskMemPtr() -> None:
+    """No description available."""
+    ...
+
+def Kill() -> None:
+    """No description available."""
+    ...
+
+def Replace(p: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ComPtr() -> None:
+    """No description available."""
+    ...
+
+def Detach() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def CopyTo(out: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def Release() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def Assign() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def Set(p: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ConfigFile(arg1: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def Create(file: str) -> bool:
+    """No description available."""
+    ...
+
+def Swap(other: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def OpenString(str: str) -> int:
+    """No description available."""
+    ...
+
+def Open(file: str, openType: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def Save() -> int:
+    """No description available."""
+    ...
+
+def SaveSafe(temp_ext: str, backup_ext: str) -> int:
+    """No description available."""
+    ...
+
+def Close() -> None:
+    """No description available."""
+    ...
+
+def DStr(arg1: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def OBSPtr() -> None:
     """No description available."""
     ...
 
@@ -377,10 +1646,6 @@ def OBSRef(val_: Any, arg2: Any) -> None:  # noqa: ANN401
     ...
 
 def OBSRefAutoRelease() -> None:
-    """No description available."""
-    ...
-
-def Get() -> Any:  # noqa: ANN401
     """No description available."""
     ...
 
@@ -397,6 +1662,3374 @@ def Disconnect() -> None:
     ...
 
 def Connect(handler_: Any, signal_: str, callback_: Any, param_: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def TextLookup(arg1: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def GetString(lookupVal: str) -> str:
+    """No description available."""
+    ...
+
+def WinHandle() -> None:
+    """No description available."""
+    ...
+
+def Valid() -> bool:
+    """No description available."""
+    ...
+
+def WinModule() -> None:
+    """No description available."""
+    ...
+
+def config_item_free(item: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_section_free(section: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_create(file: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_parse_string(lex: Any, ref: Any, end: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def unescape(str: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_add_item(items: Any, name: Any, value: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_parse_section(section: Any, lex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def parse_config_data(sections: Any, lex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_parse_file(sections: Any, file: str, always_open: bool) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_open(config: Any, file: str, open_type: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_open_string(config: Any, str: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_open_defaults(config: Any, file: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_save(config: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_save_safe(config: Any, temp_ext: str, backup_ext: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_close(config: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_num_sections(config: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_section(config: Any, idx: int) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_find_item(sections: Any, section: str, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_item(config: Any, sections: Any, section: str, name: str, value: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_item_default(config: Any, section: str, name: str, value: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_string(config: Any, section: str, name: str, value: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_int(config: Any, section: str, name: str, value: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_uint(config: Any, section: str, name: str, value: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_bool(config: Any, section: str, name: str, value: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_double(config: Any, section: str, name: str, value: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_default_string(config: Any, section: str, name: str, value: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_default_int(config: Any, section: str, name: str, value: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_default_uint(config: Any, section: str, name: str, value: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_default_bool(config: Any, section: str, name: str, value: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_set_default_double(config: Any, section: str, name: str, value: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_string(config: Any, section: str, name: str) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def str_to_int64(str: str) -> int:
+    """No description available."""
+    ...
+
+def str_to_uint64(str: str) -> int:
+    """No description available."""
+    ...
+
+def config_get_int(config: Any, section: str, name: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_uint(config: Any, section: str, name: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_bool(config: Any, section: str, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_double(config: Any, section: str, name: str) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_remove_value(config: Any, section: str, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_default_string(config: Any, section: str, name: str) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_default_int(config: Any, section: str, name: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_default_uint(config: Any, section: str, name: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_default_bool(config: Any, section: str, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_get_default_double(config: Any, section: str, name: str) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_has_user_value(config: Any, section: str, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def config_has_default_value(config: Any, section: str, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_enum_audio_monitoring_device(cb: Any, data: Any, id: Any, allow_inputs: bool) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def enum_audio_devices(cb: Any, data: Any, allow_inputs: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_enum_audio_monitoring_devices(cb: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def alloc_default_id(data: Any, name: str, id: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_default_id(p_id: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def enum_device_name(data: Any, name: str, id: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def devices_match(id1: str, id2: str) -> bool:
+    """No description available."""
+    ...
+
+def device_is_input(device: str) -> bool:
+    """No description available."""
+    ...
+
+def find_loopback_cb(param: Any, name: str, id: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_desktop_default_id(p_id: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_audio_monitoring_available() -> bool:
+    """No description available."""
+    ...
+
+def fill_buffer(monitor: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def on_audio_pause(data: Any, calldata: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def on_audio_playback(param: Any, source: obs_source_t, audio_data: Any, __unused: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def buffer_audio(data: Any, aq: Any, buf: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_monitor_init(monitor: Any, source: obs_source_t) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_monitor_free(monitor: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_monitor_init_final(monitor: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_monitor_create(source: obs_source_t) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_monitor_reset(monitor: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_monitor_destroy(monitor: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calc_crc32(crc: int, buf: Any, size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_init(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_free(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_alloc_size(element_size: Any, da: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_item(element_size: Any, da: Any, idx: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_end(element_size: Any, da: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_reserve(element_size: Any, dst: Any, capacity: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_ensure_capacity(element_size: Any, dst: Any, new_size: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_clear(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_resize(element_size: Any, dst: Any, size: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_copy(element_size: Any, dst: Any, da: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_copy_array(element_size: Any, dst: Any, array: Any, num: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_move(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_find(element_size: Any, da: Any, item: Any, idx: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_push_back(element_size: Any, dst: Any, item: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_push_back_new(element_size: Any, dst: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_push_back_array(element_size: Any, dst: Any, array: Any, num: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_push_back_darray(element_size: Any, dst: Any, da: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_insert(element_size: Any, dst: Any, idx: Any, item: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_insert_new(element_size: Any, dst: Any, idx: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_insert_array(element_size: Any, dst: Any, idx: Any, array: Any, num: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_insert_darray(element_size: Any, dst: Any, idx: Any, da: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_erase(element_size: Any, dst: Any, idx: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_erase_item(element_size: Any, dst: Any, item: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_erase_range(element_size: Any, dst: Any, start: Any, end: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_pop_front(element_size: Any, dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_pop_back(element_size: Any, dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_join(element_size: Any, dst: Any, da: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_split(element_size: Any, dst1: Any, dst2: Any, da: Any, idx: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_move_item(element_size: Any, dst: Any, from_: Any, to: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def darray_swap(element_size: Any, dst: Any, a: Any, b: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def err_specifier_exists(cfp: Any, storage: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def err_reserved_name(cfp: Any, name: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def err_existing_name(cfp: Any, name: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_in_out_specifier(cfp: Any, name: Any, type: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_type(ref: Any, type: Any, is_return: bool) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_reserved_name(str: str) -> bool:
+    """No description available."""
+    ...
+
+def name_exists(decl: Any, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def parse_param(cfp: Any, decl: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def parse_params(cfp: Any, decl: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def print_errors(cfp: Any, decl_string: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def parse_decl_string(decl: Any, decl_string: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def decl_param_free(param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def decl_info_free(decl: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_init(dq: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_free(dq: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_reorder_data(dq: Any, new_capacity: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_ensure_capacity(dq: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_reserve(dq: Any, capacity: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_upsize(dq: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_place(dq: Any, position: int, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_push_back(dq: Any, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_push_front(dq: Any, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_push_back_zero(dq: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_push_front_zero(dq: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_peek_front(dq: Any, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_peek_back(dq: Any, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_pop_front(dq: Any, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_pop_back(dq: Any, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deque_data(dq: Any, idx: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def enum_graphics_device_luids(device_luid: Any, param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_name() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gpu_get_driver_version() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gpu_get_renderer() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gpu_get_dmem() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gpu_get_smem() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_type() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_enum_adapters(device: Any, callback: Any, param: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_preprocessor_name() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_create(device: Any, adapter: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_destroy(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_enter_context(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_leave_context(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_device_obj(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_swapchain_create(device: Any, data: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_resize(device: Any, x: int, y: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_color_space(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_update_color_space(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_size(device: Any, x: Any, y: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_width(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_height(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_texture_create(device: Any, width: int, height: int, color_format: int, levels: int, data: Any, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_cubetexture_create(device: Any, size: int, color_format: int, levels: int, data: Any, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_voltexture_create(device: Any, width: int, height: int, depth: int, color_format: int, levels: int, data: Any, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_zstencil_create(device: Any, width: int, height: int, format: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_stagesurface_create(device: Any, width: int, height: int, color_format: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_samplerstate_create(device: Any, info: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_vertexshader_create(device: Any, shader: str, file: str, error_string: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_pixelshader_create(device: Any, shader: str, file: str, error_string: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_vertexbuffer_create(device: Any, data: Any, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_indexbuffer_create(device: Any, type: int, indices: Any, num: int, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_timer_create(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_timer_range_create(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_texture_type(texture: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_load_vertexbuffer(device: Any, vertbuffer: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_load_indexbuffer(device: Any, indexbuffer: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_load_texture(device: Any, tex: Any, unit: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_load_texture_srgb(device: Any, tex: Any, unit: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_load_samplerstate(device: Any, samplerstate: Any, unit: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_load_vertexshader(device: Any, vertshader: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_load_pixelshader(device: Any, pixelshader: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_load_default_samplerstate(device: Any, b_3d: bool, unit: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_vertex_shader(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_pixel_shader(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_render_target(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_zstencil_target(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_set_render_target(device: Any, tex: Any, zstencil: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_set_render_target_with_color_space(device: Any, tex: Any, zstencil: Any, space: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_set_cube_render_target(device: Any, cubetex: Any, side: int, zstencil: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_enable_framebuffer_srgb(device: Any, enable: bool) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_framebuffer_srgb_enabled(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_copy_texture(device: Any, dst: Any, src: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_copy_texture_region(device: Any, dst: Any, dst_x: int, dst_y: int, src: Any, src_x: int, src_y: int, src_w: int, src_h: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_stage_texture(device: Any, dst: Any, src: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_begin_frame(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_begin_scene(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_draw(device: Any, draw_mode: int, start_vert: int, num_verts: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_end_scene(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_load_swapchain(device: Any, swapchain: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_clear(device: Any, clear_flags: int, color: Any, depth: float, stencil: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_is_present_ready(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_present(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_flush(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_set_cull_mode(device: Any, mode: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_cull_mode(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_enable_blending(device: Any, enable: bool) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_enable_depth_test(device: Any, enable: bool) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_enable_stencil_test(device: Any, enable: bool) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_enable_stencil_write(device: Any, enable: bool) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_enable_color(device: Any, red: bool, green: bool, blue: bool, alpha: bool) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_blend_function(device: Any, src: int, dest: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_blend_function_separate(device: Any, src_c: int, dest_c: int, src_a: int, dest_a: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_blend_op(device: Any, op: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_depth_function(device: Any, test: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_stencil_function(device: Any, side: int, test: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_stencil_op(device: Any, side: int, fail: int, zfail: int, zpass: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_set_viewport(device: Any, x: int, y: int, width: int, height: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_get_viewport(device: Any, rect: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_set_scissor_rect(device: Any, rect: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_ortho(device: Any, left: float, right: float, top: float, bottom: float, znear: float, zfar: float) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_frustum(device: Any, left: float, right: float, top: float, bottom: float, znear: float, zfar: float) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_projection_push(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_projection_pop(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_debug_marker_begin(device: Any, markername: str, color: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_debug_marker_end(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_is_monitor_hdr(device: Any, monitor: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_shared_texture_available() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_nv12_available(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def device_p010_available(device: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def astrcmpi(str1: str, str2: str) -> int:
+    """No description available."""
+    ...
+
+def wstrcmpi(str1: Any, str2: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def astrcmp_n(str1: str, str2: str, n: int) -> int:
+    """No description available."""
+    ...
+
+def wstrcmp_n(str1: Any, str2: Any, n: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def astrcmpi_n(str1: str, str2: str, n: int) -> int:
+    """No description available."""
+    ...
+
+def wstrcmpi_n(str1: Any, str2: Any, n: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def astrstri(str: str, find: str) -> str:
+    """No description available."""
+    ...
+
+def wstrstri(str: Any, find: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_padding(ch: int) -> bool:
+    """No description available."""
+    ...
+
+def strdepad(str: str) -> str:
+    """No description available."""
+    ...
+
+def wcsdepad(str: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strlist_split(str: str, split_ch: str, include_empty: bool) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strlist_free(strlist: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_init_copy_strref(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_copy(dst: Any, array: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_copy_strref(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def size_min(a: int, b: int) -> int:
+    """No description available."""
+    ...
+
+def dstr_ncopy(dst: Any, array: str, len: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_ncopy_dstr(dst: Any, str: Any, len: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_cat_dstr(dst: Any, str: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_cat_strref(dst: Any, str: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_ncat(dst: Any, array: str, len: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_ncat_dstr(dst: Any, str: Any, len: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_insert(dst: Any, idx: Any, array: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_insert_dstr(dst: Any, idx: Any, str: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_insert_ch(dst: Any, idx: Any, ch: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_remove(dst: Any, idx: Any, count: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_printf(dst: Any, format: str, *args: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_catf(dst: Any, format: str, *args: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_vprintf(dst: Any, format: str, args: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_vcatf(dst: Any, format: str, args: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_safe_printf(dst: Any, format: str, val1: str, val2: str, val3: str, val4: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_replace(str: Any, find: str, replace: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_depad(str: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_left(dst: Any, str: Any, pos: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_mid(dst: Any, str: Any, start: Any, count: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_right(dst: Any, str: Any, pos: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_from_mbs(dst: Any, mbstr: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_to_mbs(str: Any) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_to_wcs(str: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_from_wcs(dst: Any, wstr: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_to_upper(str: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_to_lower(str: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_init(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_init_move(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_init_move_array(dst: Any, str: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_init_copy(dst: Any, src: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_init_copy_dstr(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_free(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_array_free(array: Any, count: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_move(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_move_array(dst: Any, str: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_copy_dstr(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_resize(dst: Any, num: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_reserve(dst: Any, num: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_is_empty(str: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_cat(dst: Any, array: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_cat_ch(dst: Any, ch: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_find_i(str: Any, find: str) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_find(str: Any, find: str) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_cmp(str1: Any, str2: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_cmpi(str1: Any, str2: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_ncmp(str1: Any, str2: str, n: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_ncmpi(str1: Any, str2: str, n: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_end(str: Any) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dstr_ensure_capacity(dst: Any, new_size: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_free(ep: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_getfunc(ep: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_getstruct(ep: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_getsampler(ep: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_getparam(ep: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_getannotation(param: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_getfunc_strref(ep: Any, ref: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_getstruct_strref(ep: Any, ref: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_getsampler_strref(ep: Any, ref: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_getparam_strref(ep: Any, ref: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_struct_var(ep: Any, var: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_struct(ep: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_annotation_var(ep: Any, var: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_annotations(ep: Any, annotations: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_annotations(ep: Any, param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_pass_command_call(ep: Any, call: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_pass_command(ep: Any, pass_: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_pass(ep: Any, pass_: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_technique(ep: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_sampler_state_item(ep: Any, eps: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_sampler_state(ep: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_check_for_keyword(ep: Any, keyword: str, val: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_func_param(ep: Any, func: Any, var: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_func_params(ep: Any, func: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_process_struct_dep(ep: Any, func: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_process_func_dep(ep: Any, func: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_process_sampler_dep(ep: Any, func: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_process_param_dep(ep: Any, func: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_func_contents(ep: Any, func: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_function(ep: Any, type: str, name: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_array(ep: Any, param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_assign_texture(ep: Any, param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_assign_string(ep: Any, param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_assign_intfloat(ep: Any, param: Any, is_float: bool) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_assign_bool(ep: Any, param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_assign_intfloat_array(ep: Any, param: Any, is_float: bool) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_assignment_val(ep: Any, param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param_assign(ep: Any, param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_param(ep: Any, type: str, name: str, is_property: bool, is_const: bool, is_uniform: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_get_var_specifiers(ep: Any, is_property: Any, is_const: Any, is_uniform: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def report_invalid_func_keyword(ep: Any, name: str, val: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_parse_other(ep: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_compile(ep: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_preprocessor_name() -> str:
+    """No description available."""
+    ...
+
+def ep_parse(ep: Any, effect: Any, effect_string: str, file: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_param(shader: Any, param: Any, used_params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_func_param_deps(ep: Any, shader: Any, func: Any, used_params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_sampler(shader: Any, sampler: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_func_sampler_deps(ep: Any, shader: Any, func: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_var(shader: Any, var: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_struct(shader: Any, st: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_func_struct_deps(ep: Any, shader: Any, func: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_func(ep: Any, shader: Any, func: Any, used_params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_func_func_deps(ep: Any, shader: Any, func: Any, used_params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_main_params(ep: Any, shader: Any, param_str: Any, func: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_write_main(ep: Any, shader: Any, func: Any, call_str: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_reset_written(ep: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_makeshaderstring(ep: Any, shader: Any, shader_call: Any, used_params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_compile_annotations(ep_annotations: Any, gsp_annotations: Any, ep: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_compile_param_annotations(ep_param_input: Any, gs_effect_input: Any, ep: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_compile_param(ep: Any, idx: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_compile_pass_shaderparams(ep: Any, pass_params: Any, used_params: Any, shader: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_compile_pass_shader(ep: Any, tech: Any, pass_: Any, pass_in: Any, pass_idx: int, type: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_compile_pass(ep: Any, tech: Any, tech_in: Any, idx: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_compile_technique(ep: Any, idx: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_var_init(epv: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_var_free(epv: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_param_init(epp: Any, type: str, name: str, is_property: bool, is_const: bool, is_uniform: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_param_free(epp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_struct_mapped(eps: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_struct_init(eps: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_struct_free(eps: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_sampler_init(eps: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_sampler_free(eps: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_pass_init(epp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_pass_free(epp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_technique_init(ept: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_technique_free(ept: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_func_init(epf: Any, ret_type: str, name: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_func_free(epf: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ep_init(ep: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_actually_destroy(effect: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_destroy(effect: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_technique(effect: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_current_technique(effect: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_loop(effect: Any, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_technique_begin(tech: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_technique_end(tech: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def reset_params(shaderparams: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def upload_shader_params(pass_params: Any, changed_only: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def upload_parameters(effect: Any, changed_only: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_update_params(effect: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_technique_begin_pass(tech: Any, idx: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_technique_begin_pass_by_name(tech: Any, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def clear_tex_params(in_params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_technique_end_pass(tech: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_num_params(effect: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_param_by_idx(effect: Any, param: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_param_by_name(effect: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_param_get_num_annotations(param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_param_get_annotation_by_idx(param: Any, annotation: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_param_get_annotation_by_name(param: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_technique_get_pass_by_idx(technique: Any, pass_: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_technique_get_pass_by_name(technique: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_viewproj_matrix(effect: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_world_matrix(effect: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_param_info(param: Any, info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_setval_inline(param: Any, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_getval_inline(param: Any, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_getdefaultval_inline(param: Any, data: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_bool(param: Any, val: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_float(param: Any, val: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_int(param: Any, val: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_matrix4(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_vec2(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_vec3(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_vec4(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_color(param: Any, argb: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_texture(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_texture_srgb(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_val(param: Any, val: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_val(param: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_val_size(param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_default_val(param: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_get_default_val_size(param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_default(param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_set_next_sampler(param: Any, sampler: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_param_init(param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_param_free(param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_param_parse_property(param: Any, property: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_pass_init(pass_: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_pass_free(pass_: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_technique_init(t: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_technique_free(t: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_init(effect: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def effect_free(effect: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_input_read(file: Any, data: Any, size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_input_seek(file: Any, offset: int, seek_type: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_input_get_pos(file: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_input_serializer_init(s: Any, path: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_input_serializer_free(s: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_output_serializer_init(s: Any, path: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_output_serializer_init_safe(s: Any, path: str, temp_ext: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def file_output_serializer_free(s: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def min_uint32(a: int, b: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def compress_uyvx_to_i420(input: Any, in_linesize: int, start_y: int, end_y: int, output: Any, out_linesize: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def compress_uyvx_to_nv12(input: Any, in_linesize: int, start_y: int, end_y: int, output: Any, out_linesize: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def convert_uyvx_to_i444(input: Any, in_linesize: int, start_y: int, end_y: int, output: Any, out_linesize: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def decompress_420(input: Any, in_linesize: Any, start_y: int, end_y: int, output: Any, out_linesize: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def decompress_nv12(input: Any, in_linesize: Any, start_y: int, end_y: int, output: Any, out_linesize: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def decompress_422(input: Any, in_linesize: int, start_y: int, end_y: int, output: Any, out_linesize: int, leading_lum: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def media_frames_per_second_to_frame_interval(fps: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def media_frames_per_second_to_fps(fps: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def media_frames_per_second_is_valid(fps: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ffmpeg_image_open_decoder_context(info: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ffmpeg_image_free(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ffmpeg_image_init(info: Any, file: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ffmpeg_image_copy_data_straight(info: Any, frame: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_dst_position(w: Any, h: Any, x: Any, y: Any, orient: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ffmpeg_image_orient(info: Any, in_data: Any, orient: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ffmpeg_image_reformat_frame(info: Any, frame: Any, alpha_mode: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ffmpeg_image_decode(info: Any, alpha_mode: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_init_image_deps() -> None:
+    """No description available."""
+    ...
+
+def gs_free_image_deps() -> None:
+    """No description available."""
+    ...
+
+def convert_format(format: int) -> int:
+    """No description available."""
+    ...
+
+def gs_create_texture_file_data(file: str, format: Any, cx_out: Any, cy_out: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_create_texture_file_data2(file: str, alpha_mode: int, format: Any, cx_out: Any, cy_out: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_create_texture_file_data3(file: str, alpha_mode: int, format: Any, cx_out: Any, cy_out: Any, space: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def load_graphics_imports(exports: Any, module: Any, module_name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_obj_valid(obj: Any, f: str, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_valid(f: str) -> bool:
+    """No description available."""
+    ...
+
+def gs_enum_adapters(callback: Any, param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def graphics_init_immediate_vb(graphics: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def graphics_init_sprite_vbs(graphics: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def graphics_init(graphics: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_create(pgraphics: Any, module: str, adapter: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_destroy(graphics: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_enter_context(graphics: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_leave_context() -> None:
+    """No description available."""
+    ...
+
+def gs_get_context() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_device_obj() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_device_name() -> str:
+    """No description available."""
+    ...
+
+def gs_get_driver_version() -> str:
+    """No description available."""
+    ...
+
+def gs_get_renderer() -> str:
+    """No description available."""
+    ...
+
+def gs_get_gpu_dmem() -> int:
+    """No description available."""
+    ...
+
+def gs_get_gpu_smem() -> int:
+    """No description available."""
+    ...
+
+def gs_get_device_type() -> int:
+    """No description available."""
+    ...
+
+def top_matrix(graphics: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_matrix_push() -> None:
+    """No description available."""
+    ...
+
+def gs_matrix_pop() -> None:
+    """No description available."""
+    ...
+
+def gs_matrix_identity() -> None:
+    """No description available."""
+    ...
+
+def gs_matrix_transpose() -> None:
+    """No description available."""
+    ...
+
+def gs_matrix_set(matrix: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_matrix_get(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_matrix_mul(matrix: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_matrix_rotquat(rot: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_matrix_rotaa(rot: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_matrix_translate(pos: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_matrix_scale(scale: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_matrix_rotaa4f(x: float, y: float, z: float, angle: float) -> None:
+    """No description available."""
+    ...
+
+def gs_matrix_translate3f(x: float, y: float, z: float) -> None:
+    """No description available."""
+    ...
+
+def gs_matrix_scale3f(x: float, y: float, z: float) -> None:
+    """No description available."""
+    ...
+
+def reset_immediate_arrays(graphics: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_render_start(b_new: bool) -> None:
+    """No description available."""
+    ...
+
+def min_size(a: Any, b: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_render_stop(mode: int) -> None:
+    """No description available."""
+    ...
+
+def gs_render_save() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vertex2f(x: float, y: float) -> None:
+    """No description available."""
+    ...
+
+def gs_vertex3f(x: float, y: float, z: float) -> None:
+    """No description available."""
+    ...
+
+def gs_normal3f(x: float, y: float, z: float) -> None:
+    """No description available."""
+    ...
+
+def validvertsize(graphics: Any, num: int, name: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_color(color: int) -> None:
+    """No description available."""
+    ...
+
+def gs_texcoord(x: float, y: float, unit: int) -> None:
+    """No description available."""
+    ...
+
+def gs_vertex2v(v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vertex3v(v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_normal3v(v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_color4v(v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texcoord2v(v: Any, unit: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_input() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_effect() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def find_cached_effect(filename: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_create_from_file(file: str, error_string: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_effect_create(effect_string: str, filename: str, error_string: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vertexshader_create_from_file(file: str, error_string: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_pixelshader_create_from_file(file: str, error_string: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_create_from_file(file: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def assign_sprite_rect(start: Any, end: Any, size: float, flip: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def assign_sprite_uv(start: Any, end: Any, flip: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def build_sprite(data: Any, fcx: float, fcy: float, start_u: float, end_u: float, start_v: float, end_v: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def build_sprite_norm(data: Any, fcx: float, fcy: float, flip: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def build_subsprite_norm(data: Any, fsub_x: float, fsub_y: float, fsub_cx: float, fsub_cy: float, fcx: float, fcy: float, flip: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def build_sprite_rect(data: Any, tex: Any, fcx: float, fcy: float, flip: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_draw_quadf(tex: Any, flip: int, width: float, height: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_draw_sprite(tex: Any, flip: int, width: int, height: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_draw_sprite_subregion(tex: Any, flip: int, sub_x: int, sub_y: int, sub_cx: int, sub_cy: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_draw_cube_backdrop(cubetex: Any, rot: Any, left: float, right: float, top: float, bottom: float, znear: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_reset_viewport() -> None:
+    """No description available."""
+    ...
+
+def gs_set_2d_mode() -> None:
+    """No description available."""
+    ...
+
+def gs_set_3d_mode(fovy: float, znear: float, zvar: float) -> None:
+    """No description available."""
+    ...
+
+def gs_viewport_push() -> None:
+    """No description available."""
+    ...
+
+def gs_viewport_pop() -> None:
+    """No description available."""
+    ...
+
+def gs_texture_set_image(tex: Any, data: Any, linesize: int, flip: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_cubetexture_set_image(cubetex: Any, side: int, data: Any, linesize: int, invert: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_perspective(angle: float, aspect: float, near: float, far: float) -> None:
+    """No description available."""
+    ...
+
+def gs_blend_state_push() -> None:
+    """No description available."""
+    ...
+
+def gs_blend_state_pop() -> None:
+    """No description available."""
+    ...
+
+def gs_reset_blend_state() -> None:
+    """No description available."""
+    ...
+
+def gs_swapchain_create(data: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_resize(x: int, y: int) -> None:
+    """No description available."""
+    ...
+
+def gs_update_color_space() -> None:
+    """No description available."""
+    ...
+
+def gs_get_size(x: Any, y: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_width() -> int:
+    """No description available."""
+    ...
+
+def gs_get_height() -> int:
+    """No description available."""
+    ...
+
+def is_pow2(size: int) -> bool:
+    """No description available."""
+    ...
+
+def gs_texture_create(width: int, height: int, color_format: int, levels: int, data: Any, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_cubetexture_create(size: int, color_format: int, levels: int, data: Any, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_voltexture_create(width: int, height: int, depth: int, color_format: int, levels: int, data: Any, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_zstencil_create(width: int, height: int, format: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_stagesurface_create(width: int, height: int, color_format: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_samplerstate_create(info: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vertexshader_create(shader: str, file: str, error_string: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_pixelshader_create(shader: str, file: str, error_string: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vertexbuffer_create(data: Any, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_indexbuffer_create(type: int, indices: Any, num: int, flags: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_range_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_texture_type(texture: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_load_vertexbuffer(vertbuffer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_load_indexbuffer(indexbuffer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_load_texture(tex: Any, unit: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_load_samplerstate(samplerstate: Any, unit: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_load_vertexshader(vertshader: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_load_pixelshader(pixelshader: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_load_default_samplerstate(b_3d: bool, unit: int) -> None:
+    """No description available."""
+    ...
+
+def gs_get_vertex_shader() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_pixel_shader() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_color_space() -> int:
+    """No description available."""
+    ...
+
+def gs_get_render_target() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_zstencil_target() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_set_render_target(tex: Any, zstencil: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_set_render_target_with_color_space(tex: Any, zstencil: Any, space: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_set_cube_render_target(cubetex: Any, side: int, zstencil: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_enable_framebuffer_srgb(enable: bool) -> None:
+    """No description available."""
+    ...
+
+def gs_framebuffer_srgb_enabled() -> bool:
+    """No description available."""
+    ...
+
+def gs_get_linear_srgb() -> bool:
+    """No description available."""
+    ...
+
+def gs_set_linear_srgb(linear_srgb: bool) -> bool:
+    """No description available."""
+    ...
+
+def gs_copy_texture(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_copy_texture_region(dst: Any, dst_x: int, dst_y: int, src: Any, src_x: int, src_y: int, src_w: int, src_h: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_stage_texture(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_begin_frame() -> None:
+    """No description available."""
+    ...
+
+def gs_begin_scene() -> None:
+    """No description available."""
+    ...
+
+def gs_draw(draw_mode: int, start_vert: int, num_verts: int) -> None:
+    """No description available."""
+    ...
+
+def gs_end_scene() -> None:
+    """No description available."""
+    ...
+
+def gs_load_swapchain(swapchain: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_clear(clear_flags: int, color: Any, depth: float, stencil: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_is_present_ready() -> bool:
+    """No description available."""
+    ...
+
+def gs_present() -> None:
+    """No description available."""
+    ...
+
+def gs_flush() -> None:
+    """No description available."""
+    ...
+
+def gs_set_cull_mode(mode: int) -> None:
+    """No description available."""
+    ...
+
+def gs_get_cull_mode() -> int:
+    """No description available."""
+    ...
+
+def gs_enable_blending(enable: bool) -> None:
+    """No description available."""
+    ...
+
+def gs_enable_depth_test(enable: bool) -> None:
+    """No description available."""
+    ...
+
+def gs_enable_stencil_test(enable: bool) -> None:
+    """No description available."""
+    ...
+
+def gs_enable_stencil_write(enable: bool) -> None:
+    """No description available."""
+    ...
+
+def gs_enable_color(red: bool, green: bool, blue: bool, alpha: bool) -> None:
+    """No description available."""
+    ...
+
+def gs_blend_function(src: int, dest: int) -> None:
+    """No description available."""
+    ...
+
+def gs_blend_function_separate(src_c: int, dest_c: int, src_a: int, dest_a: int) -> None:
+    """No description available."""
+    ...
+
+def gs_blend_op(op: int) -> None:
+    """No description available."""
+    ...
+
+def gs_depth_function(test: int) -> None:
+    """No description available."""
+    ...
+
+def gs_stencil_function(side: int, test: int) -> None:
+    """No description available."""
+    ...
+
+def gs_stencil_op(side: int, fail: int, zfail: int, zpass: int) -> None:
+    """No description available."""
+    ...
+
+def gs_set_viewport(x: int, y: int, width: int, height: int) -> None:
+    """No description available."""
+    ...
+
+def gs_get_viewport(rect: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_set_scissor_rect(rect: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_ortho(left: float, right: float, top: float, bottom: float, znear: float, zfar: float) -> None:
+    """No description available."""
+    ...
+
+def gs_frustum(left: float, right: float, top: float, bottom: float, znear: float, zfar: float) -> None:
+    """No description available."""
+    ...
+
+def gs_projection_push() -> None:
+    """No description available."""
+    ...
+
+def gs_projection_pop() -> None:
+    """No description available."""
+    ...
+
+def gs_swapchain_destroy(swapchain: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_destroy(shader: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_get_num_params(shader: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_get_param_by_idx(shader: Any, param: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_get_param_by_name(shader: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_get_viewproj_matrix(shader: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_get_world_matrix(shader: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_get_param_info(param: Any, info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_bool(param: Any, val: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_float(param: Any, val: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_int(param: Any, val: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_matrix3(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_matrix4(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_vec2(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_vec3(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_vec4(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_texture(param: Any, val: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_val(param: Any, val: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_default(param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_shader_set_next_sampler(param: Any, sampler: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_destroy(tex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_get_width(tex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_get_height(tex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_get_color_format(tex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_map(tex: Any, ptr: Any, linesize: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_unmap(tex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_is_rect(tex: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_get_obj(tex: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_cubetexture_destroy(cubetex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_cubetexture_get_size(cubetex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_cubetexture_get_color_format(cubetex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_voltexture_destroy(voltex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_voltexture_get_width(voltex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_voltexture_get_height(voltex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_voltexture_get_depth(voltex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_voltexture_get_color_format(voltex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_stagesurface_destroy(stagesurf: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_stagesurface_get_width(stagesurf: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_stagesurface_get_height(stagesurf: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_stagesurface_get_color_format(stagesurf: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_stagesurface_map(stagesurf: Any, data: Any, linesize: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_stagesurface_unmap(stagesurf: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_zstencil_destroy(zstencil: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_samplerstate_destroy(samplerstate: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vertexbuffer_destroy(vertbuffer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vertexbuffer_flush(vertbuffer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vertexbuffer_flush_direct(vertbuffer: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vertexbuffer_get_data(vertbuffer: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_indexbuffer_destroy(indexbuffer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_indexbuffer_flush(indexbuffer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_indexbuffer_flush_direct(indexbuffer: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_indexbuffer_get_data(indexbuffer: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_indexbuffer_get_num_indices(indexbuffer: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_indexbuffer_get_type(indexbuffer: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_destroy(timer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_begin(timer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_end(timer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_get_data(timer: Any, ticks: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_range_destroy(range: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_range_begin(range: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_range_end(range: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_timer_range_get_data(range: Any, disjoint: Any, frequency: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_nv12_available() -> bool:
+    """No description available."""
+    ...
+
+def gs_p010_available() -> bool:
+    """No description available."""
+    ...
+
+def gs_is_monitor_hdr(monitor: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_debug_marker_begin(color: Any, markername: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_debug_marker_begin_format(color: Any, format: str, *args: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_debug_marker_end() -> None:
+    """No description available."""
+    ...
+
+def gs_texture_create_nv12(tex_y: Any, tex_uv: Any, width: int, height: int, flags: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texture_create_p010(tex_y: Any, tex_uv: Any, width: int, height: int, flags: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_adapter_count() -> int:
+    """No description available."""
+    ...
+
+def gs_vbdata_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_vbdata_destroy(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texrender_create(format: int, zsformat: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texrender_destroy(texrender: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texrender_begin(texrender: Any, cx: int, cy: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texrender_begin_with_color_space(texrender: Any, cx: int, cy: int, space: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texrender_end(texrender: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texrender_reset(texrender: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texrender_get_texture(texrender: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_texrender_get_format(texrender: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_get_format_bpp(format: int) -> int:
+    """No description available."""
+    ...
+
+def gs_is_compressed_format(format: int) -> bool:
+    """No description available."""
+    ...
+
+def gs_is_srgb_format(format: int) -> bool:
+    """No description available."""
+    ...
+
+def gs_generalize_format(format: int) -> int:
+    """No description available."""
+    ...
+
+def gs_get_format_from_space(space: int) -> int:
+    """No description available."""
+    ...
+
+def gs_get_total_levels(width: int, height: int, depth: int) -> int:
+    """No description available."""
+    ...
+
+def half_from_float(f: float) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def half_from_bits(u: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bi_def_bitmap_create(width: int, height: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bi_def_bitmap_set_opaque(bitmap: Any, opaque: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bi_def_bitmap_test_opaque(bitmap: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bi_def_bitmap_get_buffer(bitmap: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bi_def_bitmap_destroy(bitmap: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def bi_def_bitmap_modified(bitmap: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_full_decoded_gif_size(image: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def alloc_mem(image: Any, mem_usage: Any, size: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def init_animated_gif(image: Any, path: str, mem_usage: Any, alpha_mode: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file_init_internal(image: Any, file: str, mem_usage: Any, space: Any, alpha_mode: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file_init(image: Any, file: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file_free(image: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file2_init(if2: Any, file: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file3_init(if3: Any, file: str, alpha_mode: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file4_init(if4: Any, file: str, alpha_mode: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file_init_texture(image: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_time(image: Any, i: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calculate_new_frame(image: Any, elapsed_time_ns: int, loops: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def decode_new_frame(image: Any, new_frame: int, alpha_mode: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file_tick_internal(image: Any, elapsed_time_ns: int, alpha_mode: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file_tick(image: Any, elapsed_time_ns: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file2_tick(if2: Any, elapsed_time_ns: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file3_tick(if3: Any, elapsed_time_ns: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file4_tick(if4: Any, elapsed_time_ns: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file_update_texture_internal(image: Any, alpha_mode: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file_update_texture(image: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file2_update_texture(if2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file3_update_texture(if3: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file4_update_texture(if4: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file2_free(if2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file2_init_texture(if2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file3_free(if3: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file3_init_texture(if3: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file4_free(if4: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_image_file4_init_texture(if4: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def input_getbuttonstate(input: Any, button: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strref_cmp(str1: Any, str2: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strref_cmpi(str1: Any, str2: str) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strref_cmp_strref(str1: Any, str2: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strref_cmpi_strref(str1: Any, str2: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def valid_int_str(str: str, n: int) -> bool:
+    """No description available."""
+    ...
+
+def valid_float_str(str: str, n: int) -> bool:
+    """No description available."""
+    ...
+
+def error_data_add(data: Any, file: str, row: int, column: int, msg: str, level: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def error_data_buildstring(ed: Any) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_char_token_type(ch: str) -> int:
+    """No description available."""
+    ...
+
+def lexer_getbasetoken(lex: Any, token: Any, iws: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lexer_getstroffset(lex: Any, str: str, row: Any, col: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strref_clear(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strref_set(dst: Any, array: str, len: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strref_copy(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strref_add(dst: Any, t: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def strref_is_empty(str: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def valid_int_strref(str: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def valid_float_strref(str: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_whitespace(ch: str) -> bool:
+    """No description available."""
+    ...
+
+def is_newline(ch: str) -> bool:
+    """No description available."""
+    ...
+
+def is_space_or_tab(ch: str) -> bool:
+    """No description available."""
+    ...
+
+def is_newline_pair(ch1: str, ch2: str) -> bool:
+    """No description available."""
+    ...
+
+def newline_size(array: str) -> int:
+    """No description available."""
+    ...
+
+def base_token_clear(t: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def base_token_copy(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def error_item_init(ei: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def error_item_free(ei: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def error_item_array_free(array: Any, num: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def error_data_init(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def error_data_free(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def error_data_item(ed: Any, idx: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def error_data_type_count(ed: Any, type: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def error_data_has_errors(ed: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lexer_init(lex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lexer_free(lex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lexer_start(lex: Any, text: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lexer_start_move(lex: Any, text: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lexer_reset(lex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_initialise_sprite(gif: Any, width: int, height: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_initialise_frame(gif: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_initialise_frame_extensions(gif: Any, frame: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_skip_frame_extensions(gif: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_interlaced_line(height: int, y: int) -> int:
+    """No description available."""
+    ...
+
+def gif_init_LZW(gif: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_next_LZW(gif: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_next_code(gif: Any, code_size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_create(gif: Any, bitmap_callbacks: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_initialise(gif: Any, size: int, data: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_decode_frame(gif: Any, frame: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gif_finalise(gif: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def success_(stat: Any, func: str, call: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def close_float(f1: float, f2: float, precision: float) -> bool:
+    """No description available."""
+    ...
+
+def polar_to_cart(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def cart_to_polar(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def norm_to_polar(dst: Any, norm: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def polar_to_norm(dst: Any, polar: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calc_torquef(val1: float, val2: float, torque: float, min_adjust: float, t: float) -> float:
+    """No description available."""
+    ...
+
+def calc_torque(dst: Any, v1: Any, v2: Any, torque: float, min_adjust: float, t: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def rand_float(positive_only: int) -> float:
+    """No description available."""
+    ...
+
+def get_percentage(start: float, end: float, mid: float) -> float:
+    """No description available."""
+    ...
+
+def get_percentagei(start: int, end: int, mid: int) -> float:
+    """No description available."""
+    ...
+
+def matrix3_from_quat(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_from_axisang(dst: Any, aa: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_from_matrix4(dst: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_mul(dst: Any, m1: Any, m2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_rotate(dst: Any, m: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_rotate_aa(dst: Any, m: Any, aa: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_scale(dst: Any, m: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_transpose(dst: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_inv(dst: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_mirror(dst: Any, m: Any, p: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_mirrorv(dst: Any, m: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_copy(dst: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_identity(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_translate(dst: Any, m: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_translate3f(dst: Any, m: Any, x: float, y: float, z: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_rotate_aa4f(dst: Any, m: Any, x: float, y: float, z: float, rot: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix3_scale3f(dst: Any, m: Any, x: float, y: float, z: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_from_matrix3(dst: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_from_quat(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_from_axisang(dst: Any, aa: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_mul(dst: Any, m1: Any, m2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_mul_4x3_only(dst: Any, m1: Any, m2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_3x3_submatrix(dst: Any, m: Any, i: int, j: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_3x3_determinant(m: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_determinant(m: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_translate3v(dst: Any, m: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_translate4v(dst: Any, m: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_rotate(dst: Any, m: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_rotate_aa(dst: Any, m: Any, aa: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_scale(dst: Any, m: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_translate3v_i(dst: Any, v: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_translate4v_i(dst: Any, v: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_rotate_i(dst: Any, q: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_rotate_aa_i(dst: Any, aa: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_scale_i(dst: Any, v: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_inv(dst: Any, m: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_transpose(dst: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_copy(dst: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_identity(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_translate3f(dst: Any, m: Any, x: float, y: float, z: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_rotate_aa4f(dst: Any, m: Any, x: float, y: float, z: float, rot: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def matrix4_scale3f(dst: Any, m: Any, x: float, y: float, z: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def init_size(job: Any, in_filename: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def init_input(job: Any, in_filename: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def init_output(job: Any, out_filename: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def media_remux_job_create(job: Any, in_filename: str, out_filename: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def process_packet(pkt: Any, in_stream: Any, out_stream: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def process_packets(job: Any, callback: Any, data: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def media_remux_job_process(job: Any, callback: Any, data: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def media_remux_job_destroy(job: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def deobfuscate_str(str: str, val: int) -> None:
+    """No description available."""
+    ...
+
+def ms_get_obfuscated_func(module: Any, str: str, val: int) -> Any:  # noqa: ANN401
     """No description available."""
     ...
 
@@ -2360,10 +6993,6 @@ def start_from_buffer(encoder: Any, v_start_ts: int) -> None:  # noqa: ANN401
     """No description available."""
     ...
 
-def buffer_audio(encoder: Any, data: Any) -> bool:  # noqa: ANN401
-    """No description available."""
-    ...
-
 def send_audio_data(encoder: Any) -> bool:  # noqa: ANN401
     """No description available."""
     ...
@@ -2529,6 +7158,418 @@ def obs_encoder_get_priming_samples(encoder: obs_encoder_t) -> int:
     ...
 
 def obs_register_encoder_s(info: Any, size: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_set_callbacks_internal(callbacks: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def callbacks_valid_(func_name: str) -> bool:
+    """No description available."""
+    ...
+
+def convert_string_list(strings: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_main_window() -> Any:  # noqa: ANN401
+    """SWIG."""
+    ...
+
+def obs_frontend_get_main_window_handle() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_system_tray() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_scene_names() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_scenes(sources: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_current_scene() -> obs_source_t:
+    """No description available."""
+    ...
+
+def obs_frontend_set_current_scene(scene: obs_source_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_get_transitions(sources: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_current_transition() -> obs_source_t:
+    """No description available."""
+    ...
+
+def obs_frontend_set_current_transition(transition: obs_source_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_get_transition_duration() -> int:
+    """No description available."""
+    ...
+
+def obs_frontend_set_transition_duration(duration: int) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_release_tbar() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_get_tbar_position() -> int:
+    """No description available."""
+    ...
+
+def obs_frontend_set_tbar_position(position: int) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_get_scene_collections() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_current_scene_collection() -> str:
+    """No description available."""
+    ...
+
+def obs_frontend_set_current_scene_collection(collection: str) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_add_scene_collection(name: str) -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_get_profiles() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_current_profile() -> str:
+    """No description available."""
+    ...
+
+def obs_frontend_get_current_profile_path() -> str:
+    """No description available."""
+    ...
+
+def obs_frontend_set_current_profile(profile: str) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_create_profile(name: str) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_duplicate_profile(name: str) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_delete_profile(profile: str) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_streaming_start() -> None:
+    """SWIG."""
+    ...
+
+def obs_frontend_streaming_stop() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_streaming_active() -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_recording_start() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_recording_stop() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_recording_active() -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_recording_pause(pause: bool) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_recording_paused() -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_recording_split_file() -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_recording_add_chapter(name: str) -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_replay_buffer_start() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_replay_buffer_save() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_replay_buffer_stop() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_replay_buffer_active() -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_add_tools_menu_qaction(name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_add_tools_menu_item(name: str, callback: Any, private_data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_add_dock_by_id(id: str, title: str, widget: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_remove_dock(id: str) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_add_custom_qdock(id: str, dock: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_add_event_callback(callback: Any, private_data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_remove_event_callback(callback: Any, private_data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_streaming_output() -> obs_output_t:
+    """No description available."""
+    ...
+
+def obs_frontend_get_recording_output() -> obs_output_t:
+    """No description available."""
+    ...
+
+def obs_frontend_get_replay_buffer_output() -> obs_output_t:
+    """No description available."""
+    ...
+
+def obs_frontend_get_profile_config() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_app_config() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_user_config() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_global_config() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_open_projector(type: str, monitor: int, geometry: str, name: str) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_save() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_defer_save_begin() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_defer_save_end() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_add_save_callback(callback: Any, private_data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_remove_save_callback(callback: Any, private_data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_add_preload_callback(callback: Any, private_data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_remove_preload_callback(callback: Any, private_data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_push_ui_translation(translate: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_pop_ui_translation() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_get_streaming_service() -> obs_service_t:
+    """No description available."""
+    ...
+
+def obs_frontend_set_streaming_service(service: obs_service_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_save_streaming_service() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_preview_program_mode_active() -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_set_preview_program_mode(enable: bool) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_preview_program_trigger_transition() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_preview_enabled() -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_set_preview_enabled(enable: bool) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_get_current_preview_scene() -> obs_source_t:
+    """No description available."""
+    ...
+
+def obs_frontend_set_current_preview_scene(scene: obs_source_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_take_screenshot() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_take_source_screenshot(source: obs_source_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_get_virtualcam_output() -> obs_output_t:
+    """No description available."""
+    ...
+
+def obs_frontend_start_virtualcam() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_stop_virtualcam() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_virtualcam_active() -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_reset_video() -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_open_source_properties(source: obs_source_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_open_source_filters(source: obs_source_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_open_source_interaction(source: obs_source_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_open_sceneitem_edit_transform(item: obs_sceneitem_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_get_current_record_output_path() -> str:
+    """No description available."""
+    ...
+
+def obs_frontend_get_locale_string(string: str) -> str:
+    """No description available."""
+    ...
+
+def obs_frontend_is_theme_dark() -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_get_last_recording() -> str:
+    """No description available."""
+    ...
+
+def obs_frontend_get_last_screenshot() -> str:
+    """No description available."""
+    ...
+
+def obs_frontend_get_last_replay() -> str:
+    """No description available."""
+    ...
+
+def obs_frontend_add_undo_redo_action(name: str, undo: Any, redo: Any, undo_data: str, redo_data: str, repeatable: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_get_canvases(canvas_list: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_add_canvas(name: str, ovi: Any, flags: int) -> obs_canvas_t:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_remove_canvas(canvas: obs_canvas_t) -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_copy_sceneitem(item: obs_sceneitem_t) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_can_paste_sceneitem(duplicate: bool) -> bool:
+    """No description available."""
+    ...
+
+def obs_frontend_paste_sceneitem(scene: obs_scene_t, duplicate: bool) -> None:
+    """No description available."""
+    ...
+
+def obs_frontend_source_list_free(source_list: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def obs_frontend_canvas_list_free(canvas_list: Any) -> None:  # noqa: ANN401
     """No description available."""
     ...
 
@@ -2976,10 +8017,6 @@ def add_ready_encoder_group(encoder: obs_encoder_t) -> None:
     """No description available."""
     ...
 
-def DARRAY(arg1: Any) -> Any:  # noqa: ANN401
-    """No description available."""
-    ...
-
 def obs_graphics_thread(param: Any) -> Any:  # noqa: ANN401
     """No description available."""
     ...
@@ -3109,18 +8146,6 @@ def obs_transition_save(source: obs_source_t, data: obs_data_t) -> None:
     ...
 
 def obs_transition_load(source: obs_source_t, data: obs_data_t) -> None:
-    """No description available."""
-    ...
-
-def audio_monitor_create(source: obs_source_t) -> Any:  # noqa: ANN401
-    """No description available."""
-    ...
-
-def audio_monitor_reset(monitor: Any) -> None:  # noqa: ANN401
-    """No description available."""
-    ...
-
-def audio_monitor_destroy(monitor: Any) -> None:  # noqa: ANN401
     """No description available."""
     ...
 
@@ -6312,10 +11337,6 @@ def obs_source_audio_output_capture_device_activated(vptr: Any, cd: Any) -> None
     """No description available."""
     ...
 
-def devices_match(id1: str, id2: str) -> bool:
-    """No description available."""
-    ...
-
 def obs_source_audio_output_capture_device_changed(source: obs_source_t, device_id: str) -> None:
     """No description available."""
     ...
@@ -8184,10 +13205,6 @@ def obs_context_deduplicate_name(phash: Any, name: str) -> str:  # noqa: ANN401
     """No description available."""
     ...
 
-def obs_get_profiler_name_store() -> Any:  # noqa: ANN401
-    """No description available."""
-    ...
-
 def obs_get_video_frame_time() -> int:
     """No description available."""
     ...
@@ -8368,14 +13385,6 @@ def obs_get_main_canvas() -> obs_canvas_t:
     """No description available."""
     ...
 
-def obs_audio_monitoring_available() -> Any:  # noqa: ANN401
-    """No description available."""
-    ...
-
-def obs_enum_audio_monitoring_devices(cb: Any, data: Any) -> Any:  # noqa: ANN401
-    """No description available."""
-    ...
-
 def obs_get_scene_by_name(name: str) -> obs_scene_t:
     """No description available."""
     ...
@@ -8401,5 +13410,2581 @@ def OBSGetStrongRef(weak: obs_weak_object_t) -> Any:  # noqa: ANN401
     ...
 
 def OBSGetWeakRef(object: obs_object_t) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_pipe_create_internal(bin: str, argv: Any, type: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_pipe_create(cmd_line: str, type: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_pipe_create2(args: Any, type: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_pipe_destroy(pp: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_pipe_read(pp: Any, data: Any, len: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_pipe_read_err(pp: Any, data: Any, len: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_pipe_write(pp: Any, data: Any, len: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def create_pipe(input: Any, output: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def create_process(cmd_line: str, stdin_handle: Any, stdout_handle: Any, stderr_handle: Any, process: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def add_backslashes(str: Any, count: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_args_create(executable: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_args_add_arg(args: Any, arg: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_args_add_argf(args: Any, format: str, *args: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_args_get_argc(args: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_args_get_argv(args: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_process_args_destroy(args: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_from_tri(dst: Any, v1: Any, v2: Any, v3: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_transform(dst: Any, p: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_transform3x4(dst: Any, p: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_intersection_ray(p: Any, orig: Any, dir: Any, t: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_intersection_line(p: Any, v1: Any, v2: Any, t: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_tri_inside(p: Any, v1: Any, v2: Any, v3: Any, precision: float) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_line_inside(p: Any, v1: Any, v2: Any, precision: float) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_copy(dst: Any, p: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_set(dst: Any, dir: Any, dist: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_setf(dst: Any, a: float, b: float, c: float, d: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_close(p1: Any, p2: Any, precision: float) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def plane_coplanar(p1: Any, p2: Any, precision: float) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_gettime_ns() -> int:
+    """No description available."""
+    ...
+
+def os_get_path_internal(dst: str, size: int, name: str, domainMask: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_get_path_ptr_internal(name: str, domainMask: Any) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_get_config_path(dst: str, size: int, name: str) -> int:
+    """No description available."""
+    ...
+
+def os_get_config_path_ptr(name: str) -> str:
+    """No description available."""
+    ...
+
+def os_get_program_data_path(dst: str, size: int, name: str) -> int:
+    """No description available."""
+    ...
+
+def os_get_program_data_path_ptr(name: str) -> str:
+    """No description available."""
+    ...
+
+def os_get_executable_path_ptr(name: str) -> str:
+    """No description available."""
+    ...
+
+def add_time_value(dst: Any, a: Any, b: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_time_info(cpu_time: Any, sys_time: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_cpu_usage_info_start() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_cpu_usage_info_query(info: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_cpu_usage_info_destroy(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_request_high_performance(reason: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_end_high_performance(token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_inhibit_sleep_create(reason: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_inhibit_sleep_set_active(info: Any, active: bool) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_inhibit_sleep_destroy(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_get_emulation_status() -> bool:
+    """No description available."""
+    ...
+
+def os_get_cores_internal() -> None:
+    """No description available."""
+    ...
+
+def os_get_physical_cores() -> int:
+    """No description available."""
+    ...
+
+def os_get_logical_cores() -> int:
+    """No description available."""
+    ...
+
+def os_get_sys_memory_usage_internal(vmstat: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_get_sys_free_size() -> int:
+    """No description available."""
+    ...
+
+def os_get_free_space(path: str) -> int:
+    """No description available."""
+    ...
+
+def os_get_free_disk_space(dir: str) -> int:
+    """No description available."""
+    ...
+
+def os_get_sys_total_size_internal() -> None:
+    """No description available."""
+    ...
+
+def os_get_sys_total_size() -> int:
+    """No description available."""
+    ...
+
+def os_get_proc_memory_usage_internal(taskinfo: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_get_proc_memory_usage(usage: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_get_proc_resident_size() -> int:
+    """No description available."""
+    ...
+
+def os_get_proc_virtual_size() -> int:
+    """No description available."""
+    ...
+
+def dbus_sleep_info_destroy(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dbus_sleep_info_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dbus_inhibit_sleep(info: Any, reason: str, active: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def new_request(info: Any, out_token: Any, out_path: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def unsubscribe_from_request(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def remove_inhibit_data(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def response_received(bus: Any, sender_name: str, object_path: str, interface_name: str, signal_name: str, parameters: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def inhibited_cb(source_object: Any, result: Any, user_data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def do_inhibit(info: Any, reason: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def uninhibited_cb(source_object: Any, result: Any, user_data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def do_uninhibit(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def portal_inhibit_info_destroy(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def portal_inhibit_info_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def portal_inhibit(info: Any, reason: str, active: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_dlopen(path: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_dlsym(module: Any, func: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_dlclose(module: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_is_obs_plugin(path: str) -> bool:
+    """No description available."""
+    ...
+
+def os_sleepto_ns(time_target: int) -> bool:
+    """No description available."""
+    ...
+
+def os_sleepto_ns_fast(time_target: int) -> bool:
+    """No description available."""
+    ...
+
+def os_sleep_ms(duration: int) -> None:
+    """No description available."""
+    ...
+
+def os_file_exists(path: str) -> bool:
+    """No description available."""
+    ...
+
+def os_get_abs_path(path: str, abspath: str, size: int) -> int:
+    """No description available."""
+    ...
+
+def os_get_abs_path_ptr(path: str) -> str:
+    """No description available."""
+    ...
+
+def os_opendir(path: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_dir(path: str) -> bool:
+    """No description available."""
+    ...
+
+def os_readdir(dir: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_closedir(dir: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_glob(pattern: str, flags: int, pglob: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_globfree(pglob: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_unlink(path: str) -> int:
+    """No description available."""
+    ...
+
+def os_rmdir(path: str) -> int:
+    """No description available."""
+    ...
+
+def os_mkdir(path: str) -> int:
+    """No description available."""
+    ...
+
+def os_rename(old_path: str, new_path: str) -> int:
+    """No description available."""
+    ...
+
+def os_safe_replace(target: str, from_: str, backup: str) -> int:
+    """No description available."""
+    ...
+
+def os_copyfile(file_path_in: str, file_path_out: str) -> int:
+    """No description available."""
+    ...
+
+def os_getcwd(path: str, size: int) -> str:
+    """No description available."""
+    ...
+
+def os_chdir(path: str) -> int:
+    """No description available."""
+    ...
+
+def reset_screensaver(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def screensaver_thread(param: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_breakpoint() -> None:
+    """No description available."""
+    ...
+
+def os_oom() -> None:
+    """No description available."""
+    ...
+
+def os_generate_uuid() -> str:
+    """No description available."""
+    ...
+
+def get_clockfreq() -> int:
+    """No description available."""
+    ...
+
+def get_winver() -> int:
+    """No description available."""
+    ...
+
+def has_obs_export(base: Any, nt_headers: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def make_globent(ent: Any, wfd: Any, pattern: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def DllMain(hinst_dll: Any, reason: Any, reserved: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def initialize_version_functions() -> bool:
+    """No description available."""
+    ...
+
+def get_dll_ver(lib: Any, ver_info: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_64_bit_windows() -> bool:
+    """No description available."""
+    ...
+
+def is_arm64_windows() -> bool:
+    """No description available."""
+    ...
+
+def get_reg_dword(hkey: Any, sub_key: Any, value_name: Any, info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def rtl_get_ver(ver: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_reg_sz(key: Any, val: Any, buf: Any, size: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_reg_ver(ver: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def version_higher(cur: Any, new: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def use_higher_ver(cur: Any, new: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_win_ver(info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_win_ver_int() -> int:
+    """No description available."""
+    ...
+
+def num_logical_cores(mask: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_wfopen(path: Any, mode: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_fopen(path: str, mode: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_fgetsize(file: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_fseeki64(file: Any, offset: int, origin: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_ftelli64(file: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_fread_mbs(file: Any, pstr: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_fread_utf8(file: Any, pstr: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_quick_read_mbs_file(path: str) -> str:
+    """No description available."""
+    ...
+
+def os_quick_read_utf8_file(path: str) -> str:
+    """No description available."""
+    ...
+
+def os_quick_write_mbs_file(path: str, str: str, len: int) -> bool:
+    """No description available."""
+    ...
+
+def os_quick_write_utf8_file(path: str, str: str, len: int, marker: bool) -> bool:
+    """No description available."""
+    ...
+
+def os_quick_write_utf8_file_safe(path: str, str: str, len: int, marker: bool, temp_ext: str, backup_ext: str) -> bool:
+    """No description available."""
+    ...
+
+def os_get_file_size(path: str) -> int:
+    """No description available."""
+    ...
+
+def os_mbs_to_wcs(str: str, len: int, dst: Any, dst_size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_utf8_to_wcs(str: str, len: int, dst: Any, dst_size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_wcs_to_mbs(str: Any, len: int, dst: str, dst_size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_wcs_to_utf8(str: Any, len: int, dst: str, dst_size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_mbs_to_wcs_ptr(str: str, len: int, pstr: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_utf8_to_wcs_ptr(str: str, len: int, pstr: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_wcs_to_mbs_ptr(str: Any, len: int, pstr: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_wcs_to_utf8_ptr(str: Any, len: int, pstr: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_utf8_to_mbs_ptr(str: str, len: int, pstr: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_mbs_to_utf8_ptr(str: str, len: int, pstr: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def to_locale(str: str) -> None:
+    """No description available."""
+    ...
+
+def from_locale(buffer: str) -> None:
+    """No description available."""
+    ...
+
+def os_strtod(str: str) -> float:
+    """No description available."""
+    ...
+
+def os_dtostr(value: float, dst: str, size: int) -> int:
+    """No description available."""
+    ...
+
+def recursive_mkdir(path: str) -> int:
+    """No description available."""
+    ...
+
+def os_mkdirs(dir: str) -> int:
+    """No description available."""
+    ...
+
+def os_get_path_extension(path: str) -> str:
+    """No description available."""
+    ...
+
+def valid_string(str: str) -> bool:
+    """No description available."""
+    ...
+
+def replace_text(str: Any, pos: int, len: int, new_text: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def erase_ch(str: Any, pos: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_generate_formatted_filename(extension: str, space: bool, format: str) -> str:
+    """No description available."""
+    ...
+
+def init_timespec_offset() -> None:
+    """No description available."""
+    ...
+
+def os_nstime_to_timespec(timestamp: int, storage: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def proc_info_free(pi: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def getproc(handler: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def proc_handler_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def proc_handler_destroy(handler: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def proc_handler_add(handler: Any, decl_string: str, proc: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def proc_handler_call(handler: Any, name: str, params: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def diff_ns_to_usec(prev: int, next: int) -> int:
+    """No description available."""
+    ...
+
+def update_max_probes(map: Any, val: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def migrate_old_entries(map: Any, limit_items: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def grow_hashmap(map: Any, usec: int, count: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def add_hashmap_entry(map: Any, usec: int, count: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def init_hashmap(map: Any, size: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def init_entry(entry: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_child(parent: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def merge_call(entry: Any, call: Any, prev_call: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_stop() -> None:
+    """No description available."""
+    ...
+
+def profile_reenable_thread() -> None:
+    """No description available."""
+    ...
+
+def lock_root() -> bool:
+    """No description available."""
+    ...
+
+def get_root_entry(name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profile_register_root(name: str, expected_time_between_calls: int) -> None:
+    """No description available."""
+    ...
+
+def free_call_context(context: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def merge_context(context: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profile_start(name: str) -> None:
+    """No description available."""
+    ...
+
+def profile_end(name: str) -> None:
+    """No description available."""
+    ...
+
+def profiler_time_entry_compare(first: Any, second: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def copy_map_to_array(map: Any, entry_buffer: Any, min_: Any, max_: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def make_indent_string(indent_buffer: Any, indent: int, active: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gather_stats(expected_time_between_calls: int, entries: Any, calls: int, percentile99: Any, median: Any, percent_within_bounds: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profile_print_entry(entry: Any, indent_buffer: Any, output_buffer: Any, indent: int, active: int, parent_calls: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gather_stats_between(entries: Any, calls: int, lower_bound: int, upper_bound: int, min_: int, max_: int, median: Any, percent: Any, lower: Any, higher: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profile_print_entry_expected(entry: Any, indent_buffer: Any, output_buffer: Any, indent: int, active: int, parent_calls: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profile_print_func(intro: str, print: Any, snap: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_print(snap: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_print_time_between_calls(snap: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def free_call_children(call: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def free_hashmap(map: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def free_profile_entry(entry: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_free() -> None:
+    """No description available."""
+    ...
+
+def profiler_name_store_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_name_store_free(store: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profile_store_name(store: Any, format: str, *args: Any) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def add_entry_to_snapshot(entry: Any, s_entry: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sort_snapshot_entry(entry: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profile_snapshot_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def free_snapshot_entry(entry: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profile_snapshot_free(snap: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def entry_dump_csv(buffer: Any, parent: Any, entry: Any, func: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_dump(snap: Any, func: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dump_csv_fwrite(data: Any, buffer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_dump_csv(snap: Any, filename: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def dump_csv_gzwrite(data: Any, buffer: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_dump_csv_gz(snap: Any, filename: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_num_roots(snap: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_enumerate_roots(snap: Any, func: Any, context: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_filter_roots(snap: Any, func: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_num_children(entry: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_enumerate_children(entry: Any, func: Any, context: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_name(entry: Any) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_times(entry: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_overall_count(entry: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_min_time(entry: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_max_time(entry: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_times_between_calls(entry: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_expected_time_between_calls(entry: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_min_time_between_calls(entry: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_max_time_between_calls(entry: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_snapshot_entry_overall_between_calls_count(entry: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def profiler_start() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_output_info(c: Any, i: Any, eol: int, userdata: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_channels_to_obs_speakers(channels: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_to_obs_audio_format(format: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_channel_map(layout: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def process_byte(p: Any, frames: int, channels: int, vol: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def process_s16(p: Any, frames: int, channels: int, vol: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def process_s32(p: Any, frames: int, channels: int, vol: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def process_float(p: Any, frames: int, channels: int, vol: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def process_volume(monitor: Any, vol: float, resample_data: Any, resample_frames: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def do_stream_write(param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_server_info(c: Any, i: Any, userdata: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_sink_info(c: Any, i: Any, eol: int, userdata: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_stop_playback(monitor: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_default_devices(c: Any, i: Any, userdata: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_context_state_changed(c: Any, userdata: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_properties() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_init_context() -> None:
+    """No description available."""
+    ...
+
+def pulseaudio_context_ready() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_init() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_unref() -> None:
+    """No description available."""
+    ...
+
+def pulseaudio_lock() -> None:
+    """No description available."""
+    ...
+
+def pulseaudio_unlock() -> None:
+    """No description available."""
+    ...
+
+def pulseaudio_wait() -> None:
+    """No description available."""
+    ...
+
+def pulseaudio_signal(wait_for_accept: int) -> None:
+    """No description available."""
+    ...
+
+def pulseaudio_accept() -> None:
+    """No description available."""
+    ...
+
+def pulseaudio_get_source_info_list(cb: Any, userdata: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_get_source_info(cb: Any, name: str, userdata: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_get_sink_info_list(cb: Any, userdata: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_get_sink_info(cb: Any, name: str, userdata: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_get_server_info(cb: Any, userdata: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_stream_new(name: str, ss: Any, map: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_connect_playback(s: Any, name: str, attr: Any, flags: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_write_callback(p: Any, cb: Any, userdata: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pulseaudio_set_underflow_callback(p: Any, cb: Any, userdata: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_vec3(v: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_mul(dst: Any, q1: Any, q2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_from_axisang(dst: Any, aa: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_from_matrix3(dst: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_from_matrix4(dst: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_get_dir(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_set_look_dir(dst: Any, dir: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_log(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_exp(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_interpolate(dst: Any, q1: Any, q2: Any, t: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_get_tangent(dst: Any, prev: Any, q: Any, next: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_interpolate_cubic(dst: Any, q1: Any, q2: Any, m1: Any, m2: Any, t: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_identity(q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_set(dst: Any, x: float, y: float, z: float, w: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_copy(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_add(dst: Any, q1: Any, q2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_sub(dst: Any, q1: Any, q2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_addf(dst: Any, q: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_subf(dst: Any, q: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_mulf(dst: Any, q: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_divf(dst: Any, q: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_dot(q1: Any, q2: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_inv(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_neg(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_len(q: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_dist(q1: Any, q2: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_norm(dst: Any, q: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def quat_close(q1: Any, q2: Any, epsilon: float) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_read(s: Any, data: Any, size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_write(s: Any, data: Any, size: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def serialize(s: Any, data: Any, len: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def serializer_seek(s: Any, offset: int, seek_type: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def serializer_get_pos(s: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_w8(s: Any, u8: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wl16(s: Any, u16: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wl24(s: Any, u24: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wl32(s: Any, u32: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wl64(s: Any, u64: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wlf(s: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wld(s: Any, d: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wb16(s: Any, u16: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wb24(s: Any, u24: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wb32(s: Any, u32: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wb64(s: Any, u64: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wbf(s: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def s_wbd(s: Any, d: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_shader_param_type(type: str) -> int:
+    """No description available."""
+    ...
+
+def get_sample_filter(filter: str) -> int:
+    """No description available."""
+    ...
+
+def get_address_mode(mode: str) -> int:
+    """No description available."""
+    ...
+
+def shader_sampler_convert(ss: Any, info: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_sampler_state_item(sp: Any, ss: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_sampler_state(sp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_struct_var(sp: Any, var: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_struct(sp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_check_for_keyword(sp: Any, keyword: str, val: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_func_param(sp: Any, var: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_func_params(sp: Any, func: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_function(sp: Any, type: str, name: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_param_array(sp: Any, param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_param_assign_intfloat(sp: Any, param: Any, is_float: bool) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_param_assign_float_array(sp: Any, param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_param_assignment_val(sp: Any, param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_param_assign(sp: Any, param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_param(sp: Any, type: str, name: str, is_const: bool, is_uniform: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_get_var_specifiers(sp: Any, is_const: Any, is_uniform: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def sp_parse_other(sp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_parse(sp: Any, shader: str, file: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_var_init(sv: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_var_init_param(sv: Any, type: str, name: str, is_uniform: bool, is_const: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_var_free(sv: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_sampler_init(ss: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_sampler_free(ss: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_struct_init(ss: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_struct_free(ss: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_func_init(sf: Any, return_type: str, name: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_func_free(sf: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_parser_init(sp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_parser_free(sp: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_parser_geterrors(sp: Any) -> str:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_parser_getparam(sp: Any, param_name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_parser_getstruct(sp: Any, struct_name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_parser_getsampler(sp: Any, sampler_name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def shader_parser_getfunc(sp: Any, func_name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_info_create(info: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_info_destroy(si: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_get_callback_idx(si: Any, callback: Any, data: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def getsignal(handler: Any, name: str, p_last: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_handler_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_handler_actually_destroy(handler: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_handler_destroy(handler: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_handler_add(handler: Any, signal_decl: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_handler_connect_internal(handler: Any, signal: str, callback: Any, data: Any, keep_ref: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_handler_connect_ref(handler: Any, signal: str, callback: Any, data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def getsignal_locked(handler: Any, name: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_handler_signal(handler: Any, signal: str, params: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def signal_handler_add_array(handler: Any, signal_decls: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ucirclebuf_init(buf: Any, capacity: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ucirclebuf_free(buf: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ucirclebuf_push(buf: Any, val: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def frame_sample_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def frame_sample_destroy(sample: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def source_samples_create(key: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def source_samples_destroy(sample: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def entry_create(key: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def entry_destroy(entry: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def reset_gpu_timers() -> None:
+    """No description available."""
+    ...
+
+def profiler_shutdown() -> None:
+    """No description available."""
+    ...
+
+def source_profiler_enable(enable: bool) -> None:
+    """No description available."""
+    ...
+
+def source_profiler_gpu_enable(enable: bool) -> None:
+    """No description available."""
+    ...
+
+def is_async_video_source(source: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def task_delete_source(key: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calculate_tick(ent: Any, result: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calculate_render(ent: Any, result: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def calculate_fps(frames: Any, avg: Any, best: Any, worst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def source_profiler_fill_result(source: obs_source_t, result: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def source_profiler_get_result(source: obs_source_t) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_srgb_nonlinear_to_linear(u: float) -> float:
+    """No description available."""
+    ...
+
+def gs_srgb_linear_to_nonlinear(u: float) -> float:
+    """No description available."""
+    ...
+
+def gs_u8_to_float(u: int) -> float:
+    """No description available."""
+    ...
+
+def gs_u8x4_to_float4(f: Any, u: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_float_to_u8(f: float) -> int:
+    """No description available."""
+    ...
+
+def gs_premultiply_float4(f: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_float3_to_u8x3(u: Any, f: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_float4_to_u8x4(u: Any, f: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_float3_srgb_nonlinear_to_linear(f: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_float3_srgb_linear_to_nonlinear(f: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_premultiply_xyza(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_premultiply_xyza_srgb(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_premultiply_xyza_restrict(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_premultiply_xyza_srgb_restrict(dst: Any, src: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_premultiply_xyza_loop(data: Any, texel_count: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_premultiply_xyza_srgb_loop(data: Any, texel_count: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_premultiply_xyza_loop_restrict(dst: Any, src: Any, texel_count: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def gs_premultiply_xyza_srgb_loop_restrict(dst: Any, src: Any, texel_count: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def HRError(str: str, hr: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ScopeProfiler(name: str) -> None:
+    """No description available."""
+    ...
+
+def Stop() -> None:
+    """No description available."""
+    ...
+
+def on_load(settings: obs_data_t) -> None:
+    """No description available."""
+    ...
+
+def on_preload(settings: obs_data_t) -> None:
+    """No description available."""
+    ...
+
+def on_save(settings: obs_data_t) -> None:
+    """No description available."""
+    ...
+
+def on_event(event: int) -> None:
+    """No description available."""
+    ...
+
+def tiny_tubular_task_thread(param: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_task_queue_create() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_task_queue_queue_task(tq: Any, task: Any, param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def wait_for_thread(data: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def stop_thread(unused: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_task_queue_destroy(tq: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_task_queue_wait(tq: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_task_queue_inside(tq: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def text_item_destroy(item: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lookup_getstringtoken(lex: Any, token: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lookup_gettoken(lex: Any, str: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lookup_goto_nextline(p: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def convert_string(str: str, len: int) -> str:
+    """No description available."""
+    ...
+
+def lookup_addfiledata(lookup: Any, file_data: str) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def lookup_getstring(lookup_val: str, out: Any, lookup: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def text_lookup_create(path: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def text_lookup_add(lookup: Any, path: str) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def text_lookup_destroy(lookup: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def text_lookup_getstr(lookup: Any, lookup_val: str, out: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def texrender_resetbuffer(texrender: Any, cx: int, cy: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_event_init(event: Any, type: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_event_destroy(event: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_event_wait(event: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def add_ms_to_ts(ts: Any, milliseconds: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_event_timedwait(event: Any, milliseconds: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_event_try(event: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_event_signal(event: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_event_reset(event: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_sem_init(sem: Any, value: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_sem_destroy(sem: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_sem_post(sem: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_sem_wait(sem: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_set_thread_name(name: str) -> None:
+    """No description available."""
+    ...
+
+def os_atomic_inc_long(val: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_dec_long(val: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_store_long(ptr: Any, val: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_set_long(ptr: Any, val: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_exchange_long(ptr: Any, val: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_load_long(ptr: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_compare_swap_long(val: Any, old_val: int, new_val: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_compare_exchange_long(val: Any, old_val: Any, new_val: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_store_bool(ptr: Any, val: bool) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_set_bool(ptr: Any, val: bool) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_exchange_bool(ptr: Any, val: bool) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def os_atomic_load_bool(ptr: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pthread_mutex_init_value(mutex: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def pthread_mutex_init_recursive(mutex: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def wchar_forbidden(sym: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def utf8_forbidden(octet: int) -> int:
+    """No description available."""
+    ...
+
+def utf8_to_wchar(in_: str, insize: int, out: Any, outsize: int, flags: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def wchar_to_utf8(in_: Any, insize: int, out: str, outsize: int, flags: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def util_add128(a: Any, b: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def util_lshift64_internal_32(a: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def util_lshift64_internal_64(a: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def util_mul64_64(a: int, b: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def util_div128_32(a: Any, b: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def util_mul_div64(num: int, mul: int, div: int) -> int:
+    """No description available."""
+    ...
+
+def vec2_abs(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_floor(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_ceil(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_close(v1: Any, v2: Any, epsilon: float) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_norm(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_zero(dst: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_set(dst: Any, x: float, y: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_copy(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_add(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_sub(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_mul(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_div(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_addf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_subf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_mulf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_divf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_neg(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_dot(v1: Any, v2: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_len(v: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_dist(v1: Any, v2: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_minf(dst: Any, v: Any, val: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_min(dst: Any, v: Any, min_v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_maxf(dst: Any, v: Any, val: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec2_max(dst: Any, v: Any, max_v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_from_vec4(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_plane_dist(v: Any, p: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_rotate(dst: Any, v: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_transform(dst: Any, v: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_transform3x4(dst: Any, v: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_mirror(dst: Any, v: Any, p: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_mirrorv(dst: Any, v: Any, vec: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_rand(dst: Any, positive_only: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_zero(v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_set(dst: Any, x: float, y: float, z: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_copy(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_add(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_sub(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_mul(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_div(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_addf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_subf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_mulf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_divf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_dot(v1: Any, v2: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_cross(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_neg(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_len(v: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_dist(v1: Any, v2: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_norm(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_close(v1: Any, v2: Any, epsilon: float) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_min(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_minf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_max(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_maxf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_abs(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_floor(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec3_ceil(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_from_vec3(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_transform(dst: Any, v: Any, m: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_zero(v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_set(dst: Any, x: float, y: float, z: float, w: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_copy(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_add(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_sub(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_mul(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_div(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_addf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_subf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_mulf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_divf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_dot(v1: Any, v2: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_neg(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_len(v: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_dist(v1: Any, v2: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_norm(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_close(v1: Any, v2: Any, epsilon: float) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_min(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_minf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_max(dst: Any, v1: Any, v2: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_maxf(dst: Any, v: Any, f: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_abs(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_floor(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_ceil(dst: Any, v: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_to_rgba(src: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_to_bgra(src: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_from_rgba(dst: Any, rgba: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_from_bgra(dst: Any, bgra: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def vec4_from_rgba_srgb(dst: Any, rgba: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_format_from_fourcc(fourcc: int) -> int:
+    """No description available."""
+    ...
+
+def align_size(size: Any, alignment: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def align_uint32(size: Any, alignment: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_frame_get_linesizes(linesize: int, format: int, width: int) -> None:
+    """No description available."""
+    ...
+
+def video_frame_get_plane_heights(heights: int, format: int, height: int) -> None:
+    """No description available."""
+    ...
+
+def video_frame_init(frame: Any, format: int, width: int, height: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_frame_copy(dst: Any, src: Any, format: int, cy: int) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_frame_free(frame: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_frame_create(format: int, width: int, height: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_frame_destroy(frame: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_input_free(input: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def scale_video_output(input: Any, data: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_cur_frame(video: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_thread(param: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def valid_video_params(info: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def init_cache(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_open(video: Any, info: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_close(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_get_input_idx(video: Any, callback: Any, param: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def match_range(a: int, b: int) -> bool:
+    """No description available."""
+    ...
+
+def collapse_space(cs: int) -> int:
+    """No description available."""
+    ...
+
+def match_space(a: int, b: int) -> bool:
+    """No description available."""
+    ...
+
+def video_input_init(input: Any, video: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def reset_frames(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_const_root(video: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_root(video: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_connect(video: Any, conversion: Any, callback: Any, param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_connect2(video: Any, conversion: Any, frame_rate_divisor: int, callback: Any, param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def log_skipped(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_disconnect(video: Any, callback: Any, param: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_disconnect2(video: Any, callback: Any, param: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_active(video: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_get_info(video: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_lock_frame(video: Any, frame: Any, count: int, timestamp: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_unlock_frame(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_get_frame_time(video: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_stop(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_stopped(video: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_get_format(video: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_get_width(video: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_get_height(video: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_get_frame_rate(video: Any) -> float:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_get_skipped_frames(video: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_get_total_frames(video: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_inc_texture_encoders(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_dec_texture_encoders(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_inc_texture_frames(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_inc_texture_skipped_frames(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_create_with_frame_rate_divisor(video: Any, divisor: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_output_free_frame_rate_divisor(video: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def format_is_yuv(format: int) -> bool:
+    """No description available."""
+    ...
+
+def get_video_format_name(format: int) -> str:
+    """No description available."""
+    ...
+
+def get_video_colorspace_name(cs: int) -> str:
+    """No description available."""
+    ...
+
+def resolve_video_range(format: int, range: int) -> int:
+    """No description available."""
+    ...
+
+def get_video_range_name(format: int, range: int) -> str:
+    """No description available."""
+    ...
+
+def video_format_get_parameters(color_space: int, range: int, matrix: float, min_range: float, max_range: float) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_format_get_parameters_for_format(color_space: int, range: int, format: int, matrix: float, min_range: float, max_range: float) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def initialize_matrix(Kb: Any, Kr: Any, bit_range_max: float, range_min: Any, range_max: Any, black_levels: Any, matrix: float) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def initialize_matrices() -> None:
+    """No description available."""
+    ...
+
+def video_format_get_parameters_for_bpc(color_space: int, range: int, matrix: float, range_min: float, range_max: float, bpc: int) -> bool:
+    """No description available."""
+    ...
+
+def get_ffmpeg_video_format(format: int) -> int:
+    """No description available."""
+    ...
+
+def get_ffmpeg_scale_type(type: int) -> int:
+    """No description available."""
+    ...
+
+def get_ffmpeg_coeffs(cs: int) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_ffmpeg_range_type(type: int) -> int:
+    """No description available."""
+    ...
+
+def video_scaler_create(scaler_out: Any, dst: Any, src: Any, type: int) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_scaler_destroy(scaler: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def video_scaler_scale(scaler: Any, output: Any, out_linesize: Any, input: Any, in_linesize: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def get_device_info(cb: Any, data: Any, collection: Any, idx: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ACTUALLY_DEFINE_GUID(arg1: Any, arg2: Any, arg3: Any, arg4: Any, arg5: Any, arg6: Any, arg7: Any, arg8: Any, arg9: Any, arg10: Any, arg11: Any, arg12: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def process_audio_delay(monitor: Any, data: Any, frames: Any, ts: int, pad: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def convert_speaker_layout(layout: Any, channels: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_monitor_init_wasapi(monitor: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def audio_monitor_free_for_reconnect(monitor: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def win_version_compare(dst: Any, src: Any) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def encode_dstr(str: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def decode_str(src: str) -> str:
+    """No description available."""
+    ...
+
+def ms_build_window_strings(str: str, class_: Any, title: Any, exe: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def insert_preserved_val(p: obs_property_t, val: str, idx: int) -> None:
+    """No description available."""
+    ...
+
+def ms_check_window_property_setting(ppts: obs_properties_t, p: obs_property_t, settings: obs_data_t, val: str, idx: int) -> bool:
+    """No description available."""
+    ...
+
+def kernel32() -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def open_process(desired_access: Any, inherit_handle: bool, process_id: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ms_get_window_exe(name: Any, window: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ms_get_window_title(name: Any, hwnd: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ms_get_window_class(class_: Any, hwnd: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_microsoft_internal_window_exe(exe: str) -> bool:
+    """No description available."""
+    ...
+
+def add_window(p: obs_property_t, hwnd: Any, callback: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def IsWindowCloaked(window: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def check_window_valid(window: Any, mode: int) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ms_is_uwp_window(hwnd: Any) -> bool:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ms_get_uwp_actual_window(parent: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def next_window(window: Any, mode: int, parent: Any, use_findwindowex: bool) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def first_window(mode: int, parent: Any, use_findwindowex: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ms_fill_window_list(p: obs_property_t, mode: int, callback: Any) -> None:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def window_rating(window: Any, priority: int, class_: str, title: str, exe: str, uwp_window: bool, generic_class: bool) -> int:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def is_generic_class(current_class: str) -> bool:
+    """No description available."""
+    ...
+
+def is_uwp_class(window_class: str) -> bool:
+    """No description available."""
+    ...
+
+def ms_find_window(mode: int, priority: int, class_: str, title: str, exe: str) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def enum_windows_proc(window: Any, lParam: Any) -> Any:  # noqa: ANN401
+    """No description available."""
+    ...
+
+def ms_find_window_top_level(mode: int, priority: int, class_: str, title: str, exe: str) -> Any:  # noqa: ANN401
     """No description available."""
     ...
