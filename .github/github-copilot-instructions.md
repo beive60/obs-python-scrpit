@@ -47,8 +47,8 @@ my-obs-project/
 |       |-- src/
 |           |-- obs_scripting_env/
 |               |-- __init__.py
-|               |-- cli.py
-|               |-- generate_stubs.py
+|               |-- env_cli.py
+|               |-- stubs_cli.py
 |-- pyproject.toml
 |-- README.md
 |   |-- conftest.py
