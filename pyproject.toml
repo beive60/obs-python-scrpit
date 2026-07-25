@@ -20,16 +20,16 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [tool.pyright]
-include = ["src", "tests", "scripts"]
-ignore = ["src/stubs/obs_studio/obspython.pyi"]
+include = ["obs-scripts", "tests", "tools"]
+ignore = ["obs-scripts/stubs/obs_studio/obspython.pyi"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
-extraPaths = ["src/stubs/obs_studio"]
+extraPaths = ["obs-scripts/stubs/obs_studio"]
 
 [tool.ruff]
 line-length = 88
 target-version = "py311"
-extend-exclude = ["src/stubs/obs_studio/obspython.pyi"]
+extend-exclude = ["obs-scripts/stubs/obs_studio/obspython.pyi"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -41,7 +41,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "ARG", "RUF", "ANN"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["ANN", "ARG"]
-"src/stubs/obs_studio/obspython.pyi" = ["E501"]  # E501 = line too long
+"obs-scripts/stubs/obs_studio/obspython.pyi" = ["E501"]  # E501 = line too long
 
 [tool.uv.sources]
-obs-scripting-env = { path = "backend/obs-scripting-env", editable = true }
+obs-scripting-env = { path = "tools/obs-env", editable = true }

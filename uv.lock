@@ -82,7 +82,7 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "obs-scripting-env", editable = "backend/obs-scripting-env" },
+    { name = "obs-scripting-env", editable = "tools/obs-env" },
     { name = "pre-commit", specifier = ">=3.8" },
     { name = "pytest", specifier = ">=8.0" },
     { name = "ruff", specifier = ">=0.6" },
@@ -91,7 +91,7 @@ dev = [
 [[package]]
 name = "obs-scripting-env"
 version = "0.1.0"
-source = { editable = "backend/obs-scripting-env" }
+source = { editable = "tools/obs-env" }
 
 [[package]]
 name = "packaging"

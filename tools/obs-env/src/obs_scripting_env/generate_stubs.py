@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
-OUTPUT_STUB_PATH = Path("src/stubs/obs_studio/obspython.pyi")
+OUTPUT_STUB_PATH = Path("obs-scripts/stubs/obs_studio/obspython.pyi")
 
 MANUAL_OVERRIDES: dict[str, str] = {
     # "function_name": "ReturnType",
@@ -73,7 +73,10 @@ def parse_arguments() -> argparse.Namespace:
 
     parser = argparse.ArgumentParser(
         prog="generate_stubs",
-        description="Generate src/stubs/obs_studio/obspython.pyi from Doxygen XML.",
+        description=(
+            "Generate obs-scripts/stubs/obs_studio/obspython.pyi "
+            "from Doxygen XML."
+        ),
     )
     parser.add_argument(
         "doxygen_xml_dir",

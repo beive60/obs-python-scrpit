@@ -1,4 +1,4 @@
-"""Backend toolkit package for OBS Studio scripting environments."""
+"""Toolkit package for OBS Studio scripting environments."""
 
 from __future__ import annotations
 

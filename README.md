@@ -1,6 +1,6 @@
 # OBS Python Script Template
 
-This repository is designed to be used as a GitHub Template Repository for OBS Studio Python development. It exposes a clean frontend template surface while delegating tooling capabilities to the backend PyPI package `obs-scripting-env`.
+This repository is designed to be used as a GitHub Template Repository for OBS Studio Python development. It exposes a clean frontend template surface while delegating tooling capabilities to the `obs-scripting-env` package.
 
 ## Template Frontend Design
 
@@ -10,10 +10,10 @@ This repository is designed to be used as a GitHub Template Repository for OBS S
 
 After enabling this repository as a template in GitHub settings, developers can click Use this template to provision a ready-to-run project without manual bootstrap steps.
 
-## Backend Tooling Package
+## Tooling Package
 
 `pyproject.toml` defines `obs-scripting-env` under `tool.uv.dev-dependencies`.
-When a developer clones the generated repository and executes `uv sync --dev`, uv installs the backend package and exposes its CLI tools in the local environment.
+When a developer clones the generated repository and executes `uv sync --dev`, uv installs the tooling package and exposes its CLI tools in the local environment.
 For this template, the package source is pinned through `tool.uv.sources` so installation is deterministic in CI and local bootstrap.
 
 ## Setup
@@ -38,7 +38,7 @@ By default, the command updates the Python section in the user's OBS configurati
 Use the stub generation command against Doxygen XML output when needed:
 
 ```bash
-uv run python scripts/generate_stubs.py <path-to-doxygen-xml-directory>
+uv run obs-generate-stubs <path-to-doxygen-xml-directory>
 ```
 
 ## Tests

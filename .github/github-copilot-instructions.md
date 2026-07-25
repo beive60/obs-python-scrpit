@@ -29,19 +29,28 @@ Act as a principal software engineer architecting a development environment tool
 ## 5. Directory Structure Enforcement
 Strictly adhere to the following directory structure for all generated scaffolding:
 my-obs-project/
-|-- docs/
+|-- doc/
 |   |-- scripts/
-|       |-- generate_stubs.py
-|-- pyproject.toml
-|-- README.md
-|-- scripts/
-|   |-- generate_stubs.py
-|-- src/
-|   |-- my_script.py
+|       |-- generate_stubs.md
+|-- obs-scripts/
+|   |-- main.py
+|   |-- sample_*.py
 |   |-- stubs/
 |       |-- obs_studio/
 |           |-- obspython.pyi
 |-- tests/
+|   |-- conftest.py
+|   |-- test_*.py
+|-- tools/
+|   |-- obs-env/
+|       |-- pyproject.toml
+|       |-- src/
+|           |-- obs_scripting_env/
+|               |-- __init__.py
+|               |-- cli.py
+|               |-- generate_stubs.py
+|-- pyproject.toml
+|-- README.md
 |   |-- conftest.py
 |   |-- test_script.py
 |-- .gitignore

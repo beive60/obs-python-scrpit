@@ -66,7 +66,7 @@ def command_link() -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Construct the CLI parser for backend operations."""
+    """Construct the CLI parser for OBS environment operations."""
 
     parser = argparse.ArgumentParser(prog="obs-py-env")
     subcommands = parser.add_subparsers(dest="command", required=True)

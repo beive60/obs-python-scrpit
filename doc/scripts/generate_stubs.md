@@ -15,7 +15,7 @@
 | Item | Description |
 | --- | --- |
 | Input | Doxygen XML output directory (a set of `.xml` files containing each function definition) |
-| Output | `src/stubs/obs_studio/obspython.pyi` (type stub file) |
+| Output | `obs-scripts/stubs/obs_studio/obspython.pyi` (type stub file) |
 
 ## Architecture Overview
 
@@ -88,7 +88,7 @@ Strategy:
 
 - Detects OBS pointer types with the regex `^(?:const\s+)?(obs_[A-Za-z0-9_]*_t)\s*\*$`
 - Aggregates various `obs_*_t` types into `generated_newtypes` (automatically generating about 34 types).
-- Defines them all as `NewType` definitions at the top of the generated file (`src/stubs/obs_studio/obspython.pyi`).
+- Defines them all as `NewType` definitions at the top of the generated file (`obs-scripts/stubs/obs_studio/obspython.pyi`).
 
 #### Enum Type Mapping: `ENUM_PATTERN`
 
@@ -229,7 +229,7 @@ if has_any_type:
 ### Step 3: File Output (`write_stub_file()`)
 
 ```python
-OUTPUT_STUB_PATH = Path("src/stubs/obs_studio/obspython.pyi")
+OUTPUT_STUB_PATH = Path("obs-scripts/stubs/obs_studio/obspython.pyi")
 OUTPUT_STUB_PATH.parent.mkdir(parents=True, exist_ok=True)
 OUTPUT_STUB_PATH.write_text(content, encoding="utf-8")
 ```
@@ -363,16 +363,16 @@ Generate stubs by specifying the location of the SWIG file. Run using one of the
 **Method A: Specify the SWIG file directly:**
 
 ```bash
-uv run scripts/generate_stubs.py doxygen_output/xml --swig-file /path/to/obspython.i
+uv run obs-generate-stubs doxygen_output/xml --swig-file /path/to/obspython.i
 ```
 
 **Method B: Search for the SWIG file in search paths:**
 
 ```bash
-uv run scripts/generate_stubs.py doxygen_output/xml --swig-search-paths /path1 /path2 /path3
+uv run obs-generate-stubs doxygen_output/xml --swig-search-paths /path1 /path2 /path3
 ```
 
-**Output**: `src/stubs/obs_studio/obspython.pyi`
+**Output**: `obs-scripts/stubs/obs_studio/obspython.pyi`
 
 **Error**: If the SWIG file is not specified, the script will exit with an error:
 
@@ -399,14 +399,14 @@ cd obs-python-script
 doxygen Doxyfile
 
 # Generate stubs (specify SWIG file directly)
-uv run scripts/generate_stubs.py doxygen_output/xml --swig-file "C:/path/to/obs-studio/shared/obs-scripting/obspython/obspython.i"
+uv run obs-generate-stubs doxygen_output/xml --swig-file "C:/path/to/obs-studio/shared/obs-scripting/obspython/obspython.i"
 ```
 
 **Or, using search paths:**
 
 ```bash
 # Generate stubs (search for SWIG file in multiple search paths)
-uv run scripts/generate_stubs.py doxygen_output/xml --swig-search-paths "C:/path/to/obs-studio/shared/obs-scripting/obspython" "/alternative/swig/location"
+uv run obs-generate-stubs doxygen_output/xml --swig-search-paths "C:/path/to/obs-studio/shared/obs-scripting/obspython" "/alternative/swig/location"
 ```
 
 ## SWIG File Integration
@@ -462,13 +462,13 @@ observable_handler_connect, obs_hotkey_register_frontend, ...
 
    ```bash
    doxygen Doxyfile
-   uv run scripts/generate_stubs.py doxygen_output/xml --swig-file /path/to/obspython.i
+   uv run obs-generate-stubs doxygen_output/xml --swig-file /path/to/obspython.i
    ```
 
 **Verification**: After regeneration, search for `obs_frontend` in the generated stub file:
 
 ```bash
-grep -n "obs_frontend" src/stubs/obs_studio/obspython.pyi
+grep -n "obs_frontend" obs-scripts/stubs/obs_studio/obspython.pyi
 ```
 
 ### SWIG File Not Found Error
@@ -497,7 +497,7 @@ Results of running this script on the official OBS Studio source code:
 
 ### Generation Statistics
 
-- **Generated File**: `src/stubs/obs_studio/obspython.pyi`
+- **Generated File**: `obs-scripts/stubs/obs_studio/obspython.pyi`
 - **File Size**: Approx. 230 KB (libobs only) / 250+ KB (with frontend API)
 - **File Lines**: Approx. 6,100 lines (libobs only) / 6,500+ lines (with frontend API)
 - **Number of Function Definitions**: 2,010 (libobs only) / 2,100+ (with frontend API)
